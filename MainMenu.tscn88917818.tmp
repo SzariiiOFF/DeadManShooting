@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://i7xtwwb1msj5"]
+
+[ext_resource type="Script" uid="uid://c0bjs7duhb8il" path="res://Scripts/ButtonManager.gd" id="1_i26rj"]
+[ext_resource type="Script" uid="uid://dylfd534x0n3v" path="res://Scripts/SettingsManager.gd" id="2_eiy7p"]
+
+[node name="Control" type="Control" unique_id=404868556]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenu" type="ColorRect" parent="." unique_id=1342779561]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[node name="ButtonManager" type="Node" parent="MainMenu" unique_id=345241747]
+script = ExtResource("1_i26rj")
+
+[node name="Play" type="Button" parent="MainMenu" unique_id=1306203983]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -290.0
+offset_right = 249.99988
+offset_bottom = -139.99963
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Play"
+
+[node name="Settings" type="Button" parent="MainMenu" unique_id=1359839505]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -75.0
+offset_right = 250.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+
+[node name="Quit" type="Button" parent="MainMenu" unique_id=192665035]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 140.0
+offset_right = 250.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="Label" type="Label" parent="MainMenu" unique_id=1842006525]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -375.0
+offset_right = 375.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Game For Game Jam"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="ColorRect" parent="." unique_id=1003800781]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+
+[node name="SettingsManager" type="Node" parent="Settings" unique_id=1733236960]
+script = ExtResource("2_eiy7p")
+
+[node name="Resolution" type="Label" parent="Settings" unique_id=556148206]
+layout_mode = 0
+offset_left = 100.0
+offset_right = 450.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 50
+text = "Resolution"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ResolutionDropdown" type="OptionButton" parent="Settings" unique_id=1677698807]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 450.0
+offset_bottom = 200.0
+
+[node name="WindowMode" type="Label" parent="Settings" unique_id=664299515]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 200.0
+offset_right = 450.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 50
+text = "Window Mode"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="WindowModeDropdown" type="OptionButton" parent="Settings" unique_id=269710269]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 300.0
+offset_right = 450.0
+offset_bottom = 400.0
+
+[connection signal="pressed" from="MainMenu/Play" to="MainMenu/ButtonManager" method="_onPlayPressed"]
+[connection signal="pressed" from="MainMenu/Settings" to="MainMenu/ButtonManager" method="_onSettingsPressed"]
+[connection signal="pressed" from="MainMenu/Quit" to="MainMenu/ButtonManager" method="_onQuitPressed"]
+[connection signal="item_selected" from="Settings/WindowModeDropdown" to="Settings/SettingsManager" method="_onWindowModeDropdownItemSelected"]
