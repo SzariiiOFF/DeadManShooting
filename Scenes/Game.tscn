@@ -1,8 +1,27 @@
 [gd_scene format=3 uid="uid://cr62csijwiic4"]
 
 [ext_resource type="PackedScene" uid="uid://dqnl5v3fmsv2q" path="res://Player.tscn" id="1_iukft"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="Texture2D" uid="uid://cippd2nq60ayd" path="res://Sprites/test.png" id="2_j5yw3"]
+[ext_resource type="Script" uid="uid://bruibmhjoeb4f" path="res://Scripts/Weapon.gd" id="2_kldst"]
+>>>>>>> Stashed changes
 
 [node name="Game" type="Node2D" unique_id=636233841]
 
 [node name="Player" parent="." unique_id=804682344 instance=ExtResource("1_iukft")]
 position = Vector2(960, 540)
+<<<<<<< Updated upstream
+=======
+
+[node name="Weapon" type="Node2D" parent="Player" unique_id=495071157]
+script = ExtResource("2_kldst")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Weapon" unique_id=1852338898]
+position = Vector2(175, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_j5yw3")
+
+[node name="WeaponMuzzle" type="Node2D" parent="Player/Weapon" unique_id=852833758]
+position = Vector2(250, -12.5)
+>>>>>>> Stashed changes
