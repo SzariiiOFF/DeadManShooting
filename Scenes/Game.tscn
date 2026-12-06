@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dqnl5v3fmsv2q" path="res://Player.tscn" id="1_iukft"]
 [ext_resource type="Script" uid="uid://bruibmhjoeb4f" path="res://Scripts/Weapon.gd" id="2_kldst"]
-[ext_resource type="Texture2D" uid="uid://c1a45latg4tc8" path="res://Sprites/Weapon1.png" id="3_b2bpf"]
 [ext_resource type="Script" uid="uid://5q23hcaevgu8" path="res://Scripts/CameraScript.gd" id="4_7lihs"]
 [ext_resource type="PackedScene" uid="uid://bvhau7iciu80s" path="res://BloodMeter.tscn" id="4_kldst"]
 [ext_resource type="Texture2D" uid="uid://kc8y05js5rbu" path="res://TileMap.png" id="5_b2bpf"]
@@ -56,14 +55,13 @@ sources/1 = SubResource("TileSetAtlasSource_2irst")
 [node name="Weapon" type="Node2D" parent="Player" unique_id=495071157]
 script = ExtResource("2_kldst")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player/Weapon" unique_id=1852338898]
+[node name="Sprite" type="Sprite2D" parent="Player/Weapon" unique_id=1852338898]
 texture_filter = 1
 position = Vector2(175, 0)
-scale = Vector2(5, 5)
-texture = ExtResource("3_b2bpf")
+scale = Vector2(3, 3)
 
-[node name="WeaponMuzzle" type="Node2D" parent="Player/Weapon/Sprite2D" unique_id=852833758]
-position = Vector2(16, -2.5)
+[node name="WeaponMuzzle" type="Node2D" parent="Player/Weapon/Sprite" unique_id=852833758]
+position = Vector2(32, -3.5)
 scale = Vector2(0.19999999, 0.19999999)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=482107176]

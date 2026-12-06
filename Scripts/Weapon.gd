@@ -9,6 +9,7 @@ var mousePressed = false
 var reloadHold = false
 #### Debounce ###
 
+var weaponSprite
 var weaponMuzzle
 var bulletAsset
 
@@ -16,6 +17,8 @@ var muzzlePos
 var flippedMuzzlePos
 
 ### Weapon Stats ###
+var weaponName
+
 var automatic = true
 var shootDelay = 0.05
 var currentDelay = 0;
@@ -35,14 +38,14 @@ func _ready() -> void:
 	var rootNode = get_tree().root
 	sceneNode = rootNode.get_child(0)
 	
-	weaponMuzzle = get_node("Sprite2D/WeaponMuzzle")
+	weaponSprite = get_node("Sprite")
+	weaponMuzzle = weaponSprite.get_node("WeaponMuzzle")
 	bulletAsset = preload("res://Bullet.tscn")
-	
-	muzzlePos = weaponMuzzle.position.y
-	flippedMuzzlePos = muzzlePos * -1
 	
 	ammo = maxAmmo
 	mags = maxMags
+	
+	ChangeWeapon("Weapon3")
 
 func _process(delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
@@ -67,6 +70,22 @@ func _process(delta: float) -> void:
 	## Reloading ##
 	
 	UpdateUI()
+	
+func ChangeWeapon(weaponName: String) -> void:
+	if weaponName == "Weapon1":
+		weaponSprite.texture = load("res://Sprites/Weapon1.png")
+		weaponSprite.scale = Vector2(5, 5)
+		muzzlePos = Vector2(16, -2.5)
+	elif weaponName == "Weapon2":
+		weaponSprite.texture = load("res://Sprites/Weapon2.png")
+		muzzlePos = Vector2(32, -3.5)
+		weaponSprite.scale = Vector2(3, 3)
+	elif weaponName == "Weapon3":
+		weaponSprite.texture = load("res://Sprites/Weapon3_01.png")
+		muzzlePos = Vector2(32, -3.5)
+		weaponSprite.scale = Vector2(3, 3)
+		
+	flippedMuzzlePos = Vector2(muzzlePos.x, muzzlePos.y * -1)
 
 func FollowMouse(mouse_pos: Vector2) -> void:
 	rotation = 0
@@ -74,10 +93,10 @@ func FollowMouse(mouse_pos: Vector2) -> void:
 	
 	if rotation_degrees > -90 and rotation_degrees < 90:
 		get_child(0).flip_v = false
-		weaponMuzzle.position.y = muzzlePos
+		weaponMuzzle.position = muzzlePos
 	else:
 		get_child(0).flip_v = true
-		weaponMuzzle.position.y = flippedMuzzlePos
+		weaponMuzzle.position = flippedMuzzlePos
 
 func DetectMouseClick() -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and reloadLeft <= 0:
@@ -89,6 +108,9 @@ func DetectMouseClick() -> void:
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		mousePressed = false
 
+var number = 1
+var tabDebounce = false
+
 func KeyFunctions() -> void:
 	if Input.is_key_pressed(KEY_R) and !reloadHold and reloadLeft <= 0 and mags > 0:
 		reloadHold = true
@@ -98,6 +120,19 @@ func KeyFunctions() -> void:
 	if !Input.is_key_pressed(KEY_R):
 		reloadHold = false
 		
+	if Input.is_key_pressed(KEY_TAB) and !tabDebounce:
+		tabDebounce = true
+		var weaponName = "Weapon" + str(number)
+		ChangeWeapon(weaponName)
+		
+		if number >= 3:
+			number = 1
+		else:
+			number += 1
+			
+	if !Input.is_key_pressed(KEY_TAB):
+		tabDebounce = false
+
 func UpdateUI() -> void:
 	var Ammo = WeaponInfo.get_node("Ammo")
 	var Mags = WeaponInfo.get_node("Mags")
