@@ -61,14 +61,27 @@ func SetupResolution() -> void:
 	for resolution in range(ResolutionDropdown.item_count):
 		if str(DisplayServer.window_get_size()) == ResolutionDropdown.get_item_text(resolution):
 			ResolutionDropdown.selected = resolution
+			
+func _onResolutionDropdownItemSelected(index: int) -> void:
+	for resolution in resolutions:
+		if str(resolution) == ResolutionDropdown.get_item_text(index):
+			DisplayServer.window_set_size(resolution)
 
 func _onWindowModeDropdownItemSelected(index: int) -> void:
-	print(index)
+	if index == 0:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED) # Windowed
+	elif index == 1:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN) # Borderless
+	elif index == 2:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN) # Fullscreen
 
 func saveSettings() -> void:
 	# SAVE SETTINGS #
 	config.set_value("Window", "windowMode", DisplayServer.window_get_mode())
 	config.set_value("Window", "resolution", DisplayServer.window_get_size())
+	
+	print(DisplayServer.window_get_mode())
+	print(DisplayServer.window_get_size())
 		
 	config.save("user://settings.cfg")
 	# SAVE SETTINGS #

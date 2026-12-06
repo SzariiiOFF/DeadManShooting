@@ -139,4 +139,5 @@ popup/item_2/id = 2
 [connection signal="pressed" from="MainMenu/Play" to="MainMenu/ButtonManager" method="_onPlayPressed"]
 [connection signal="pressed" from="MainMenu/Settings" to="MainMenu/ButtonManager" method="_onSettingsPressed"]
 [connection signal="pressed" from="MainMenu/Quit" to="MainMenu/ButtonManager" method="_onQuitPressed"]
+[connection signal="item_selected" from="Settings/ResolutionDropdown" to="Settings/SettingsManager" method="_onResolutionDropdownItemSelected"]
 [connection signal="item_selected" from="Settings/WindowModeDropdown" to="Settings/SettingsManager" method="_onWindowModeDropdownItemSelected"]
