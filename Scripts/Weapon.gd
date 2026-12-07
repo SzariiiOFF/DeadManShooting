@@ -32,6 +32,11 @@ var reloadSpeed = 1.25
 var reloadLeft = 0
 ### Weapon Stats ###
 
+## Temporary Weapon Changing ##
+var number = 1
+var tabDebounce = false
+## Temporary Weapon Changing ##
+
 func _ready() -> void:
 	Player = get_parent()
 	WeaponInfo = Player.get_node("PlayerUI/WeaponInfo")
@@ -108,9 +113,6 @@ func DetectMouseClick() -> void:
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		mousePressed = false
 
-var number = 1
-var tabDebounce = false
-
 func KeyFunctions() -> void:
 	if Input.is_key_pressed(KEY_R) and !reloadHold and reloadLeft <= 0 and mags > 0:
 		reloadHold = true
@@ -120,6 +122,7 @@ func KeyFunctions() -> void:
 	if !Input.is_key_pressed(KEY_R):
 		reloadHold = false
 		
+	## Temporary Weapon Changing Delete Later##
 	if Input.is_key_pressed(KEY_TAB) and !tabDebounce:
 		tabDebounce = true
 		var weaponName = "Weapon" + str(number)
@@ -132,6 +135,7 @@ func KeyFunctions() -> void:
 			
 	if !Input.is_key_pressed(KEY_TAB):
 		tabDebounce = false
+	## Temporary Weapon Changing ##
 
 func UpdateUI() -> void:
 	var Ammo = WeaponInfo.get_node("Ammo")

@@ -12,7 +12,7 @@ func _ready() -> void:
 func SetCameraLimit() -> void:
 	var rootNode = get_tree().root
 	var sceneNode = rootNode.get_child(0)
-	var map = sceneNode.get_node("Map")
+	var map = sceneNode.get_node("MapOld")
 	
 	var LimitLeftNode = map.get_node("LimitLeft")
 	var LimitTopNode = map.get_node("LimitTop")
