@@ -1,0 +1,134 @@
+[gd_scene format=4 uid="uid://cr62csijwiic4"]
+
+[ext_resource type="PackedScene" uid="uid://dqnl5v3fmsv2q" path="res://Player.tscn" id="1_iukft"]
+[ext_resource type="Script" uid="uid://bruibmhjoeb4f" path="res://Scripts/Weapon.gd" id="2_kldst"]
+[ext_resource type="Script" uid="uid://5q23hcaevgu8" path="res://Scripts/CameraScript.gd" id="4_7lihs"]
+[ext_resource type="PackedScene" uid="uid://bvhau7iciu80s" path="res://BloodMeter.tscn" id="4_kldst"]
+[ext_resource type="TileSet" uid="uid://dhrnwr8wtj631" path="res://TileSet.tres" id="5_7lihs"]
+[ext_resource type="Script" uid="uid://bi3rli4kqy3dx" path="res://Scripts/DoorBreakingTest.gd" id="5_fgofq"]
+[ext_resource type="Script" uid="uid://dfdakg40och7v" path="res://Scripts/MapGeneration.gd" id="6_fgofq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ofgj"]
+radius = 25.0
+
+[node name="Game" type="Node2D" unique_id=636233841]
+
+[node name="Player" parent="." unique_id=804682344 instance=ExtResource("1_iukft")]
+
+[node name="Weapon" type="Node2D" parent="Player" unique_id=495071157]
+script = ExtResource("2_kldst")
+
+[node name="Sprite" type="Sprite2D" parent="Player/Weapon" unique_id=1852338898]
+texture_filter = 1
+position = Vector2(175, 0)
+scale = Vector2(3, 3)
+
+[node name="WeaponMuzzle" type="Node2D" parent="Player/Weapon/Sprite" unique_id=852833758]
+position = Vector2(32, -3.5)
+scale = Vector2(0.19999999, 0.19999999)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=482107176]
+limit_left = 0
+limit_top = 0
+limit_right = 0
+limit_bottom = 0
+limit_smoothed = true
+position_smoothing_enabled = true
+script = ExtResource("4_7lihs")
+
+[node name="PlayerUI" type="CanvasLayer" parent="Player" unique_id=691979265]
+
+[node name="BloodMeter" parent="Player/PlayerUI" unique_id=1013521142 instance=ExtResource("4_kldst")]
+z_index = 100
+offset_left = 840.0
+offset_right = 940.0
+
+[node name="WeaponInfo" type="ColorRect" parent="Player/PlayerUI" unique_id=1520026145]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_right = 450.0
+grow_vertical = 0
+color = Color(0.21710122, 0.21710122, 0.21710122, 1)
+
+[node name="Ammo" type="Label" parent="Player/PlayerUI/WeaponInfo" unique_id=1373283156]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -75.0
+offset_right = 200.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "30/30"
+horizontal_alignment = 1
+
+[node name="Mags" type="Label" parent="Player/PlayerUI/WeaponInfo" unique_id=1242055193]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -75.0
+offset_right = 399.99994
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "5/5"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Player/PlayerUI/WeaponInfo" unique_id=1459283779]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -150.0
+offset_right = 424.99982
+offset_bottom = -74.99997
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "Weapon"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="Player" unique_id=1529974057]
+position = Vector2(125, 0)
+script = ExtResource("5_fgofq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=521723254]
+shape = SubResource("CircleShape2D_6ofgj")
+
+[node name="MapOld" type="TileMapLayer" parent="." unique_id=1980457329]
+visible = false
+z_index = -1
+texture_filter = 1
+position = Vector2(-960, -540)
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAAKAAYAAQAAAAIAAAALAAYAAQAAAAIAAAAMAAYAAQAAAAIAAAANAAYAAQAAAAIAAAAOAAYAAQAAAAIAAAAOAAcAAQAAAAIAAAANAAcAAQAAAAIAAAAMAAcAAQAAAAIAAAALAAcAAQAAAAIAAAAKAAcAAQAAAAIAAAAKAAgAAQAAAAIAAAALAAgAAQAAAAIAAAAMAAgAAQAAAAIAAAANAAgAAQAAAAIAAAAOAAgAAQAAAAIAAAAAAAgAAQAAAAIAAAAAAAcAAQAAAAIAAAAAAAYAAQAAAAIAAAAAAAUAAQAAAAIAAAAAAAQAAQAAAAIAAAAAAAMAAQAAAAIAAAAAAAIAAQAAAAIAAAAAAAEAAQAAAAIAAAAOAAAAAQAAAAIAAAANAAAAAQAAAAIAAAAMAAAAAQAAAAIAAAALAAAAAQAAAAIAAAAKAAAAAQAAAAIAAAAJAAAAAQAAAAIAAAAIAAAAAQAAAAIAAAAHAAAAAQAAAAIAAAAGAAAAAQAAAAIAAAAFAAAAAQAAAAIAAAAEAAAAAQAAAAIAAAADAAAAAQAAAAIAAAACAAAAAQAAAAIAAAABAAAAAQAAAAIAAAAAAAAAAQAAAAIAAAABAAEAAQAAAAIAAAACAAEAAQAAAAIAAAADAAEAAQAAAAIAAAAEAAEAAQAAAAIAAAAFAAEAAQAAAAIAAAAGAAEAAQAAAAIAAAAHAAEAAQAAAAIAAAAIAAEAAQAAAAIAAAAJAAEAAQAAAAIAAAAKAAEAAQAAAAIAAAALAAEAAQAAAAIAAAAMAAEAAQAAAAIAAAANAAEAAQAAAAIAAAAOAAEAAQAAAAIAAAAOAAIAAQAAAAIAAAANAAIAAQAAAAIAAAAMAAIAAQAAAAIAAAALAAIAAQAAAAIAAAAKAAIAAQAAAAIAAAAJAAIAAQAAAAIAAAAIAAIAAQAAAAIAAAAHAAIAAQAAAAIAAAAGAAIAAQAAAAIAAAAFAAIAAQAAAAIAAAAEAAIAAQAAAAIAAAADAAIAAQAAAAIAAAACAAIAAQAAAAIAAAABAAIAAQAAAAIAAAABAAMAAQAAAAIAAAACAAMAAQAAAAIAAAADAAMAAQAAAAIAAAAEAAMAAQAAAAIAAAAFAAMAAQAAAAIAAAAGAAMAAQAAAAIAAAAHAAMAAQAAAAIAAAAIAAMAAQAAAAIAAAAJAAMAAQAAAAIAAAAKAAMAAQAAAAIAAAALAAMAAQAAAAIAAAAMAAMAAQAAAAIAAAANAAMAAQAAAAIAAAAOAAMAAQAAAAIAAAAOAAQAAQAAAAIAAAANAAQAAQAAAAIAAAAMAAQAAQAAAAIAAAALAAQAAQAAAAIAAAAJAAQAAQAAAAIAAAAIAAQAAQAAAAIAAAAHAAQAAQAAAAIAAAAGAAQAAQAAAAIAAAAFAAQAAQAAAAIAAAAEAAQAAQAAAAIAAAADAAQAAQAAAAIAAAACAAQAAQAAAAIAAAABAAQAAQAAAAIAAAABAAUAAQAAAAIAAAACAAUAAQAAAAIAAAADAAUAAQAAAAIAAAAEAAUAAQAAAAIAAAAFAAUAAQAAAAIAAAAGAAUAAQAAAAIAAAAHAAUAAQAAAAIAAAAIAAUAAQAAAAIAAAAJAAUAAQAAAAIAAAAKAAUAAQAAAAIAAAALAAUAAQAAAAIAAAAMAAUAAQAAAAIAAAANAAUAAQAAAAIAAAAOAAUAAQAAAAIAAAAJAAYAAQAAAAIAAAAJAAcAAQAAAAIAAAAIAAcAAQAAAAIAAAAIAAgAAQAAAAIAAAAJAAgAAQAAAAIAAAAHAAgAAQAAAAIAAAAGAAgAAQAAAAIAAAAFAAgAAQAAAAIAAAAEAAgAAQAAAAIAAAADAAgAAQAAAAIAAAACAAgAAQAAAAIAAAABAAgAAQAAAAIAAAABAAcAAQAAAAIAAAABAAYAAQAAAAIAAAACAAYAAQAAAAIAAAADAAYAAQAAAAIAAAAEAAYAAQAAAAIAAAAFAAYAAQAAAAIAAAAGAAYAAQAAAAIAAAAHAAYAAQAAAAIAAAAIAAYAAQAAAAIAAAAHAAcAAQAAAAIAAAAGAAcAAQAAAAIAAAAFAAcAAQAAAAIAAAAEAAcAAQAAAAIAAAADAAcAAQAAAAIAAAACAAcAAQAAAAIAAAAPAP//AQABAAMAAAD/////AQAAAAMAAAAAAP//AQABAAAAAAABAP//AQABAAAAAAACAP//AQABAAAAAAADAP//AQABAAAAAAAEAP//AQABAAAAAAAFAP//AQABAAAAAAAGAP//AQABAAAAAAAHAP//AQABAAAAAAAIAP//AQABAAAAAAAJAP//AQABAAAAAAAKAP//AQABAAAAAAALAP//AQABAAAAAAAMAP//AQABAAAAAAANAP//AQABAAAAAAAOAP//AQABAAAAAAD//wkAAQAAAAAAAAAPAAkAAQADAAAAAAAAAAkAAQABAAAAAAABAAkAAQABAAAAAAACAAkAAQABAAAAAAADAAkAAQABAAAAAAAEAAkAAQABAAAAAAAFAAkAAQABAAAAAAAGAAkAAQABAAAAAAAHAAkAAQABAAAAAAAIAAkAAQABAAAAAAAJAAkAAQABAAAAAAAKAAkAAQABAAAAAAALAAkAAQABAAAAAAAMAAkAAQABAAAAAAANAAkAAQABAAAAAAAOAAkAAQABAAAAAAAPAAgAAQACAAEAAAAPAAcAAQACAAEAAAAPAAYAAQACAAEAAAAPAAUAAQACAAEAAAAPAAQAAQACAAEAAAAPAAMAAQACAAEAAAAPAAIAAQACAAEAAAAPAAEAAQACAAEAAAAPAAAAAQACAAEAAAD//wAAAQACAAEAAAD//wEAAQACAAEAAAD//wIAAQACAAEAAAD//wMAAQACAAEAAAD//wQAAQACAAEAAAD//wUAAQACAAEAAAD//wYAAQACAAEAAAD//wcAAQACAAEAAAD//wgAAQACAAEAAAAKAAQAAQAAAAIAAAA=")
+tile_set = ExtResource("5_7lihs")
+
+[node name="LimitLeft" type="Node2D" parent="MapOld" unique_id=1999751018]
+position = Vector2(-100000, 135)
+
+[node name="LimitTop" type="Node2D" parent="MapOld" unique_id=970057364]
+position = Vector2(240, -100000)
+
+[node name="LimitRight" type="Node2D" parent="MapOld" unique_id=987523127]
+position = Vector2(100000, 135)
+
+[node name="LimitBottom" type="Node2D" parent="MapOld" unique_id=221540813]
+position = Vector2(240, 100000)
+
+[node name="Map" type="Node2D" parent="." unique_id=892539342]
+script = ExtResource("6_fgofq")
+
+[node name="GroundLayer" type="TileMapLayer" parent="Map" unique_id=111368343]
+z_index = -1
+texture_filter = 1
+scale = Vector2(4, 4)
+tile_set = ExtResource("5_7lihs")
+
+[node name="WallLayer" type="TileMapLayer" parent="Map" unique_id=1253436025]
+texture_filter = 1
+scale = Vector2(4, 4)
+tile_set = ExtResource("5_7lihs")

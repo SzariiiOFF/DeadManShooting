@@ -85,86 +85,86 @@ func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:
 	### Walls ###
 	for x in range(size):
 		if !WallLayer.get_cell_atlas_coords(Vector2(newPos.x + x, newPos.y - sizeTop - 1)) == Vector2i(0, 1):
-			WallLayer.set_cell(Vector2(newPos.x + x, newPos.y - sizeTop - 1), 0, Vector2(1, 0))
+			WallLayer.set_cell(Vector2(newPos.x + x, newPos.y - sizeTop - 1), 0, Vector2i(1, 0))
 		
 		if !WallLayer.get_cell_atlas_coords(Vector2(newPos.x + x, newPos.y + sizeBottom + 1)) == Vector2i(0, 1):
-			WallLayer.set_cell(Vector2(newPos.x + x, newPos.y + sizeBottom + 1), 0, Vector2(1, 0))
+			WallLayer.set_cell(Vector2(newPos.x + x, newPos.y + sizeBottom + 1), 0, Vector2i(1, 0))
 		
 	for y in range(size):
 		if !WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop + y)) == Vector2i(3, 1):
-			WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop + y), 0, Vector2(2, 1))
+			WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop + y), 0, Vector2i(2, 1))
 			
 		if !WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop + y)) == Vector2i(3, 1):
-			WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop + y), 0, Vector2(2, 1))
+			WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop + y), 0, Vector2i(2, 1))
 	
 	## Top Left Corner ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop - 1), 0, Vector2(0, 3))
+		WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop - 1), 0, Vector2i(0, 3))
 	## Top Left Corner ##
 	
 	## Top Right Corner ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop - 1), 0, Vector2(1, 3))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop - 1), 0, Vector2i(1, 3))
 	## Top Right Corrner ##
 	
 	## Bottom Left Corner ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2(0, 0))
+		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2i(0, 0))
 	## Bottom Left Corner ##
 	
 	## Bottom Right Corner ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2(3, 0))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2i(3, 0))
 	## Bottom Right Corner ##
 	
 	## Top Left Vertical T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 2, newPos.y - sizeTop - 1)) == Vector2i(-1, -1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop - 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop - 1), 0, Vector2(0, 3))
+		WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop - 1), 0, Vector2i(0, 3))
 	## Top Left Vertical T-Section ##
 	
 	## Top Right Vertical T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size + 1, newPos.y - sizeTop - 1)) == Vector2i(-1, -1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop - 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop - 1), 0, Vector2(1, 3))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop - 1), 0, Vector2i(1, 3))
 	## Top Right Vertical T-Section ##
 	
 	## Bottom Left Vertical T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 2, newPos.y + sizeBottom + 1)) == Vector2i(-1, -1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom + 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2(0, 3))
+		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2i(0, 3))
 	## Bottom Left Vertical T-Section ##
 	
 	## Bottom Right Vertical T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size + 1, newPos.y + sizeBottom + 1)) == Vector2i(-1, -1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom + 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2(1, 3))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2i(1, 3))
 	## Bottom Right Vertical T-Section ##
 	
 	## Top Left T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 2, newPos.y - sizeTop - 1)) == Vector2i(1, 0): #and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop - 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop - 1), 0, Vector2(2, 0))
+		WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y - sizeTop - 1), 0, Vector2i(2, 0))
 	## Top Left T-Section ##
 	
 	## Top Right T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size + 1, newPos.y - sizeTop - 1)) == Vector2i(1, 0): #and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop - 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop - 1), 0, Vector2(2, 0))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop - 1), 0, Vector2i(2, 0))
 	## Top Right T-Section ##
 	
 	## Bottom Left T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 2, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom + 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2(2, 0))
+		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2i(2, 0))
 	## Bottom Left T-Section ##
 	
 	## Bottom Right T-Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size + 1, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom + 2)) == Vector2i(2, 1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2(2, 0))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2i(2, 0))
 	## Bottom Right T-Section ##
 	
 	## Bottom Left Straight Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 2, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y + sizeBottom + 2)) == Vector2i(-1, -1):
-		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2(1, 0))
+		WallLayer.set_cell(Vector2(newPos.x + - 1, newPos.y + sizeBottom + 1), 0, Vector2i(1, 0))
 	## Bottom Left Straight Section ##
 	
 	## Bottom Right Straight Section ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size - 1, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom)) == Vector2i(2, 1) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size + 1, newPos.y + sizeBottom + 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y + sizeBottom + 2)) == Vector2i(-1, -1):
-		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2(1, 0))
+		WallLayer.set_cell(Vector2(newPos.x + size, newPos.y + sizeBottom + 1), 0, Vector2i(1, 0))
 	## Bottom Right Straight Section ##
 	
 	### Walls ###
@@ -174,51 +174,60 @@ func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:
 	
 	if rooms >= maxRooms:
 		doors = 0
+		
+		var randomNumberW = Random.randi_range(0, 4)
+		var randomNumberC = Random.randi_range(0, 4)
+		if randomNumberC == randomNumberW:
+			doors = Random.randi_range(1, 3)
+		
 
 	for door in range(doors):
 		var tries = 0
+		var NewDoorPosition = Vector2i.ZERO
+		var NewDoorDirection = Vector2i.ZERO
+		var NewRoomPosition = Vector2i.ZERO
+		var NewRoomDirection = Vector2i.ZERO
+		
 		while true:
 			var doorDirection = randi_range(0, 3)
 			
 			if doorDirection == 0:
 				if GroundLayer.get_cell_source_id(Vector2(newPos.x - 1, newPos.y)):
-					GroundLayer.set_cell(Vector2(newPos.x - 1, newPos.y), 0, Vector2(0, 2))
-					#WallLayer.erase_cell(Vector2(newPos.x - 1, newPos.y))
-					WallLayer.set_cell(Vector2(newPos.x - 1, newPos.y), 0, Vector2(3, 1))
-					if rooms < maxRooms * 10:
-						rooms += 1
-						GenerateRoom(5, Vector2(newPos.x - 2, newPos.y), Vector2(-1, 0))
+					NewDoorPosition = Vector2i(newPos.x - 1, newPos.y)
+					NewDoorDirection = Vector2i(3, 1)
+					NewRoomPosition = Vector2i(newPos.x - 2, newPos.y)
+					NewRoomDirection = Vector2i(-1, 0)
 					break
 			elif doorDirection == 1:
 				if GroundLayer.get_cell_source_id(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 1)):
-					GroundLayer.set_cell(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 1), 0, Vector2(0, 2))
-					#WallLayer.erase_cell(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 1))
-					WallLayer.set_cell(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 1), 0, Vector2(0, 1))
-					if rooms < maxRooms * 10:
-						rooms += 1
-						GenerateRoom(5, Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 2), Vector2(0, 1))
+					NewDoorPosition = Vector2i(newPos.x + sizeTop, newPos.y - sizeTop - 1)
+					NewDoorDirection = Vector2i(0, 1)
+					NewRoomPosition = Vector2i(newPos.x + sizeTop, newPos.y - sizeTop - 2)
+					NewRoomDirection = Vector2i(0, 1)
 					break
 			elif doorDirection == 2:
 				if GroundLayer.get_cell_source_id(Vector2(newPos.x + size, newPos.y)):
-					GroundLayer.set_cell(Vector2(newPos.x + size, newPos.y), 0, Vector2(0, 2))
-					#WallLayer.erase_cell(Vector2(newPos.x + size, newPos.y))
-					WallLayer.set_cell(Vector2(newPos.x + size, newPos.y), 0, Vector2(3, 1))
-					if rooms < maxRooms * 10:
-						rooms += 1
-						GenerateRoom(5, Vector2(newPos.x + size + 1, newPos.y), Vector2(1, 0))
+					NewDoorPosition = Vector2i(newPos.x + size, newPos.y)
+					NewDoorDirection = Vector2i(3, 1)
+					NewRoomPosition = Vector2i(newPos.x + size + 1, newPos.y)
+					NewRoomDirection = Vector2i(1, 0)
 					break
 			else:
 				if GroundLayer.get_cell_source_id(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 1)):
-					GroundLayer.set_cell(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 1), 0, Vector2(0, 2))
-					#WallLayer.erase_cell(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 1))
-					WallLayer.set_cell(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 1), 0, Vector2(0, 1))
-					if rooms < maxRooms * 10:
-						rooms += 1
-						GenerateRoom(5, Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 2), Vector2(0, -1))
+					NewDoorPosition = Vector2i(newPos.x + sizeTop, newPos.y + sizeBottom + 1)
+					NewDoorDirection = Vector2i(0, 1)
+					NewRoomPosition = Vector2i(newPos.x + sizeTop, newPos.y + sizeBottom + 2)
+					NewRoomDirection = Vector2i(0, -1)
 					break
 			
 			if tries >= 50:
 				break
 			
 			tries += 1
+		
+		if !NewRoomDirection == Vector2i.ZERO:
+			GroundLayer.set_cell(NewDoorPosition, 0, Vector2i(0, 2))
+			WallLayer.set_cell(NewDoorPosition, 0, NewDoorDirection)
+			rooms += 1
+			GenerateRoom(size, Vector2i(NewRoomPosition), NewRoomDirection)
 	### Doors ###

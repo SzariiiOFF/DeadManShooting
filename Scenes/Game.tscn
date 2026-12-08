@@ -5,11 +5,16 @@
 [ext_resource type="Script" uid="uid://5q23hcaevgu8" path="res://Scripts/CameraScript.gd" id="4_7lihs"]
 [ext_resource type="PackedScene" uid="uid://bvhau7iciu80s" path="res://BloodMeter.tscn" id="4_kldst"]
 [ext_resource type="TileSet" uid="uid://dhrnwr8wtj631" path="res://TileSet.tres" id="5_7lihs"]
+[ext_resource type="Script" uid="uid://bi3rli4kqy3dx" path="res://Scripts/DoorBreakingTest.gd" id="5_fgofq"]
 [ext_resource type="Script" uid="uid://dfdakg40och7v" path="res://Scripts/MapGeneration.gd" id="6_fgofq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ofgj"]
+radius = 25.0
 
 [node name="Game" type="Node2D" unique_id=636233841]
 
 [node name="Player" parent="." unique_id=804682344 instance=ExtResource("1_iukft")]
+position = Vector2(250, 0)
 
 [node name="Weapon" type="Node2D" parent="Player" unique_id=495071157]
 script = ExtResource("2_kldst")
@@ -87,6 +92,13 @@ theme_override_font_sizes/font_size = 50
 text = "Weapon"
 horizontal_alignment = 1
 
+[node name="Area2D" type="Area2D" parent="Player" unique_id=1529974057]
+position = Vector2(125, 0)
+script = ExtResource("5_fgofq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=521723254]
+shape = SubResource("CircleShape2D_6ofgj")
+
 [node name="MapOld" type="TileMapLayer" parent="." unique_id=1980457329]
 visible = false
 z_index = -1
@@ -97,16 +109,16 @@ tile_map_data = PackedByteArray("AAAKAAYAAQAAAAIAAAALAAYAAQAAAAIAAAAMAAYAAQAAAAI
 tile_set = ExtResource("5_7lihs")
 
 [node name="LimitLeft" type="Node2D" parent="MapOld" unique_id=1999751018]
-position = Vector2(-320, 135)
+position = Vector2(-100000, 135)
 
 [node name="LimitTop" type="Node2D" parent="MapOld" unique_id=970057364]
-position = Vector2(240, -320)
+position = Vector2(240, -100000)
 
 [node name="LimitRight" type="Node2D" parent="MapOld" unique_id=987523127]
-position = Vector2(5120, 135)
+position = Vector2(100000, 135)
 
 [node name="LimitBottom" type="Node2D" parent="MapOld" unique_id=221540813]
-position = Vector2(240, 3200)
+position = Vector2(240, 100000)
 
 [node name="Map" type="Node2D" parent="." unique_id=892539342]
 script = ExtResource("6_fgofq")

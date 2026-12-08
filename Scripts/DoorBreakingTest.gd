@@ -1,0 +1,44 @@
+extends Area2D
+
+var basePosition = Vector2(125, 125)
+var Player
+
+var Map
+var WallLayer
+
+func _ready() -> void:
+	position = basePosition
+	Player = get_parent()
+	
+	var rootNode = get_tree().root
+	var sceneNode = rootNode.get_child(0)
+	var Map = sceneNode.get_node("Map")
+	WallLayer = Map.get_node("WallLayer")
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	var positiveLastDirection = Player.lastDirection
+	if Player.lastDirection.x < 0:
+		positiveLastDirection.x = Player.lastDirection.x * -1
+	if Player.lastDirection.y < 0:
+		positiveLastDirection.y = Player.lastDirection.y * -1
+		
+	var direction = (-Player.lastDirection / (Player.lastDirection / Player.lastDirection)) / positiveLastDirection
+	
+	if is_nan(direction.x):
+		direction.x = 0
+	if is_nan(direction.y):
+		direction.y = 0
+		
+	position = basePosition * -direction
+	
+	if get_overlapping_bodies().size() > 0:
+		var PositionCheck = WallLayer.local_to_map(WallLayer.to_local(global_position))
+		if WallLayer.get_cell_atlas_coords(PositionCheck) == Vector2i(0, 1):
+			if Player.currentDashTime > 0:
+				WallLayer.set_cell(PositionCheck, 0, Vector2i(1, 1))
+				print("doot")
+		if WallLayer.get_cell_atlas_coords(PositionCheck) == Vector2i(3, 1):
+			if Player.currentDashTime > 0:
+				WallLayer.set_cell(PositionCheck, 0, Vector2i(3, 2))
+				print("doot")

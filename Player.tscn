@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://0ustqvoh06bn" path="res://icon.svg" id="2_kne1u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pkmwl"]
-radius = 64.0
+radius = 40.0
 
 [node name="Player" type="CharacterBody2D" unique_id=804682344]
 script = ExtResource("1_kpjcp")
