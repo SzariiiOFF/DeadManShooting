@@ -113,6 +113,7 @@ script = ExtResource("6_fgofq")
 
 [node name="GroundLayer" type="TileMapLayer" parent="Map" unique_id=111368343]
 z_index = -1
+texture_filter = 1
 scale = Vector2(4, 4)
 tile_set = ExtResource("5_7lihs")
 
