@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dowwxulqe0ddx"]
+
+[ext_resource type="Script" uid="uid://b871vrs51vwxt" path="res://Scripts/WeaponPickupScript.gd" id="1_osvus"]
+[ext_resource type="Texture2D" uid="uid://mh3iskk3ok8k" path="res://Sprites/Weapon4.png" id="1_s0if4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkmwl"]
+radius = 125.0
+
+[node name="WeaponPickup" type="Node2D" unique_id=1663309926]
+script = ExtResource("1_osvus")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=685410407]
+texture_filter = 1
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("1_s0if4")
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=1027051795]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1187027597]
+shape = SubResource("CircleShape2D_pkmwl")

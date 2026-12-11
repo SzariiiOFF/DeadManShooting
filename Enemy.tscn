@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cg56iypv2xxwa"]
+
+[ext_resource type="Script" uid="uid://io33eikak71l" path="res://Scripts/Enemy.gd" id="1_s7bn3"]
+[ext_resource type="Texture2D" uid="uid://0ustqvoh06bn" path="res://icon.svg" id="1_tt7e2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkmwl"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ofgj"]
+radius = 500.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=192538164]
+collision_layer = 3
+collision_mask = 3
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_s7bn3")
+metadata/Enemy = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1901719724]
+texture = ExtResource("1_tt7e2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1163927542]
+shape = SubResource("CircleShape2D_pkmwl")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1883748695]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=735086092]
+shape = SubResource("CircleShape2D_6ofgj")
+
+[node name="Vision" type="RayCast2D" parent="." unique_id=2076449840]
+target_position = Vector2(200, 0)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=143653490]
+debug_enabled = true

@@ -11,13 +11,17 @@ var reloadHold = false
 
 var weaponSprite
 var weaponMuzzle
+var casingEject
 var bulletAsset
 
 var muzzlePos
 var flippedMuzzlePos
+var casingEjectPos
+var flippedCasingEjectPos
+var weaponPos
 
 ### Weapon Stats ###
-var weaponName
+var weaponName = "None"
 
 var automatic = true
 var shootDelay = 0.05
@@ -28,6 +32,8 @@ var maxAmmo = 30
 var mags = 0
 var maxMags = 5
 
+var weaponPenetration = 1
+
 var reloadSpeed = 1.25
 var reloadLeft = 0
 ### Weapon Stats ###
@@ -37,6 +43,12 @@ var number = 1
 var tabDebounce = false
 ## Temporary Weapon Changing ##
 
+var MuzzleCollision
+var MuzzleCollision2
+var WeaponBodyCollision
+
+var attackArea
+
 func _ready() -> void:
 	Player = get_parent()
 	WeaponInfo = Player.get_node("PlayerUI/WeaponInfo")
@@ -45,20 +57,30 @@ func _ready() -> void:
 	
 	weaponSprite = get_node("Sprite")
 	weaponMuzzle = weaponSprite.get_node("WeaponMuzzle")
+	casingEject = weaponSprite.get_node("CasingEject")
 	bulletAsset = preload("res://Bullet.tscn")
 	
 	ammo = maxAmmo
 	mags = maxMags
 	
-	ChangeWeapon("Weapon3")
+	weaponPos = weaponSprite.position
+	MuzzleCollision = weaponMuzzle.get_node("Area2D")
+	MuzzleCollision2 = weaponMuzzle.get_node("MuzzleArea")
+	WeaponBodyCollision = weaponMuzzle.get_node("BodyArea")
+	
+	attackArea = get_node("AttackArea")
 
 func _process(delta: float) -> void:
+	if visible == false: return
+	
 	var mouse_pos = get_global_mouse_position()
 	
 	FollowMouse(mouse_pos)
 	
 	DetectMouseClick()
 	KeyFunctions()
+	
+	WeaponWallDetection()
 	
 	## Weapon Shoot Delay ##
 	if automatic and currentDelay > 0:
@@ -76,25 +98,88 @@ func _process(delta: float) -> void:
 	
 	UpdateUI()
 	
+func WeaponWallDetection() -> void:
+	if MuzzleCollision2.get_overlapping_bodies().size() > 0:
+		for body in MuzzleCollision2.get_overlapping_bodies():
+			if body.name != "Player":
+				if weaponSprite.position.x > -50:
+					weaponSprite.position.x -= 10.5
+	elif WeaponBodyCollision.get_overlapping_bodies().size() > 0:
+		for body in WeaponBodyCollision.get_overlapping_bodies():
+			if body.name != "Player":
+				if weaponSprite.position.x > -50:
+					weaponSprite.position.x -= 10.5
+	else:
+		if weaponSprite.position.x < weaponPos.x and !MuzzleCollision.get_overlapping_bodies().size() > 0:
+				weaponSprite.position.x += 7.5
+				
+	
 func ChangeWeapon(weaponName: String) -> void:
+	visible = true
+	muzzlePos = Vector2.ZERO
+	casingEjectPos = Vector2.ZERO
+	
 	if weaponName == "Weapon1":
 		weaponSprite.texture = load("res://Sprites/Weapon1.png")
+		weaponSprite.flip_h = false
 		weaponSprite.scale = Vector2(5, 5)
 		muzzlePos = Vector2(16, -2.5)
+		casingEjectPos = Vector2(7.5, -5)
+		## Weapon Stats ##
+		automatic = true
+		maxAmmo = 30
+		maxMags = 3
+		weaponPenetration = 1
+		## Weapon Stats ##
 	elif weaponName == "Weapon2":
 		weaponSprite.texture = load("res://Sprites/Weapon2.png")
+		weaponSprite.flip_h = false
 		muzzlePos = Vector2(32, -3.5)
 		weaponSprite.scale = Vector2(3, 3)
+		casingEjectPos = Vector2(7.5, -5)
+		## Weapon Stats ##
+		automatic = true
+		maxAmmo = 30
+		maxMags = 3
+		weaponPenetration = 1
+		## Weapon Stats ##
 	elif weaponName == "Weapon3":
 		weaponSprite.texture = load("res://Sprites/Weapon3_01.png")
+		weaponSprite.flip_h = false
 		muzzlePos = Vector2(32, -3.5)
 		weaponSprite.scale = Vector2(3, 3)
+		casingEjectPos = Vector2(7.5, -5)
+		## Weapon Stats ##
+		automatic = true
+		maxAmmo = 30
+		maxMags = 3
+		weaponPenetration = 1
+		## Weapon Stats ##
+	elif weaponName == "Weapon4":
+		weaponSprite.texture = load("res://Sprites/Weapon4.png")
+		weaponSprite.flip_h = true
+		muzzlePos = Vector2(15.0, -9)
+		weaponSprite.scale = Vector2(3, 3)
+		casingEjectPos = Vector2(-5, -10)
+		## Weapon Stats ##
+		automatic = false
+		maxAmmo = 15
+		maxMags = 3
+		weaponPenetration = 0
+		## Weapon Stats ##
+	elif weaponName == "None":
+		visible = false
+		
+	weaponName = weaponName
 		
 	flippedMuzzlePos = Vector2(muzzlePos.x, muzzlePos.y * -1)
+	flippedCasingEjectPos = Vector2(casingEjectPos.x, casingEjectPos.y * -1)
 
 func FollowMouse(mouse_pos: Vector2) -> void:
 	rotation = 0
 	look_at(mouse_pos)
+	
+	if weaponName == "None": return
 	
 	if rotation_degrees > -90 and rotation_degrees < 90:
 		get_child(0).flip_v = false
@@ -102,6 +187,10 @@ func FollowMouse(mouse_pos: Vector2) -> void:
 	else:
 		get_child(0).flip_v = true
 		weaponMuzzle.position = flippedMuzzlePos
+		
+var rightMouseClick = false
+var rightClickCooldown = 1
+var currentRightClickCooldown = 0
 
 func DetectMouseClick() -> void:
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and reloadLeft <= 0:
@@ -112,30 +201,41 @@ func DetectMouseClick() -> void:
 	
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		mousePressed = false
+		
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		if !rightMouseClick or currentRightClickCooldown <= 0:
+			rightMouseClick = true
+			Attack()
+			currentRightClickCooldown = rightClickCooldown
+			
+	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		rightMouseClick = false
+	
+var magAsset = preload("res://WeaponMag.tscn")
 
 func KeyFunctions() -> void:
-	if Input.is_key_pressed(KEY_R) and !reloadHold and reloadLeft <= 0 and mags > 0:
-		reloadHold = true
-		reloadLeft = reloadSpeed
-		mags -= 1
+	if Input.is_key_pressed(KEY_R) and !reloadHold and reloadLeft <= 0:
+		if mags > 0:
+			reloadHold = true
+			reloadLeft = reloadSpeed
+			mags -= 1
+			
+			var emptyMag = magAsset.instantiate()
+			emptyMag.global_position = weaponSprite.get_node("CasingEject").global_position
+			emptyMag.rotation = rotation
+			if weaponSprite.flip_v == true:
+				emptyMag.flipped = true
+			else:
+				emptyMag.flipped = false
+			
+			sceneNode.add_child(emptyMag)
+			## Add mags dropping ##
+		else:
+			Player.get_node("PlayerUI").DisplayInfo("NO MAGS")
 		
 	if !Input.is_key_pressed(KEY_R):
 		reloadHold = false
-		
-	## Temporary Weapon Changing Delete Later##
-	if Input.is_key_pressed(KEY_TAB) and !tabDebounce:
-		tabDebounce = true
-		var weaponName = "Weapon" + str(number)
-		ChangeWeapon(weaponName)
-		
-		if number >= 3:
-			number = 1
-		else:
-			number += 1
-			
-	if !Input.is_key_pressed(KEY_TAB):
-		tabDebounce = false
-	## Temporary Weapon Changing ##
+	
 
 func UpdateUI() -> void:
 	var Ammo = WeaponInfo.get_node("Ammo")
@@ -153,15 +253,40 @@ func UpdateUI() -> void:
 		Name.text = "Reloading..."
 	else:
 		Name.text = "Weapon"
+		
+func Attack() -> void:
+	weaponSprite.rotation -= 90
+	await get_tree().create_timer(0.25).timeout
+	weaponSprite.rotation += 90
+	for body in attackArea.get_overlapping_bodies():
+		if body.has_meta("Enemy"):
+			body.Kill(Vector2.ONE.rotated(rotation).normalized())
+
+var bulletCasingAsset = preload("res://BulletCasing.tscn")
 
 func Shoot() -> void:
 	if ammo > 0:
 		ammo -= 1
 	else:
+		Player.get_node("PlayerUI").DisplayInfo("NO AMMO")
 		return
 		
 	var bullet = bulletAsset.instantiate()
 	bullet.global_position = weaponMuzzle.global_position
 	bullet.rotation = rotation
+	bullet.penetration = weaponPenetration
 	
 	sceneNode.add_child(bullet)
+	
+	## Bullet casing droping ##
+	var bulletCasing = bulletCasingAsset.instantiate()
+	bulletCasing.global_position = weaponSprite.get_node("CasingEject").global_position
+	bulletCasing.rotation = rotation
+	if weaponSprite.flip_v == true:
+		bulletCasing.flipped = true
+	else:
+		bulletCasing.flipped = false
+	
+	sceneNode.add_child(bulletCasing)
+	## Bullet casing droping ##
+	

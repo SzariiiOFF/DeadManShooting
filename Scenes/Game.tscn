@@ -2,19 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://dqnl5v3fmsv2q" path="res://Player.tscn" id="1_iukft"]
 [ext_resource type="Script" uid="uid://bruibmhjoeb4f" path="res://Scripts/Weapon.gd" id="2_kldst"]
-[ext_resource type="Script" uid="uid://5q23hcaevgu8" path="res://Scripts/CameraScript.gd" id="4_7lihs"]
+[ext_resource type="Texture2D" uid="uid://fqgaq43tidj5" path="res://Sprites/Weapon5.png" id="3_2irst"]
+[ext_resource type="Script" uid="uid://dwcy6a5l5dvoo" path="res://Scripts/PlayerUI.gd" id="4_2irst"]
 [ext_resource type="PackedScene" uid="uid://bvhau7iciu80s" path="res://BloodMeter.tscn" id="4_kldst"]
 [ext_resource type="TileSet" uid="uid://dhrnwr8wtj631" path="res://TileSet.tres" id="5_7lihs"]
-[ext_resource type="Script" uid="uid://bi3rli4kqy3dx" path="res://Scripts/DoorBreakingTest.gd" id="5_fgofq"]
+[ext_resource type="Script" uid="uid://bi3rli4kqy3dx" path="res://Scripts/DoorBreaking.gd" id="5_fgofq"]
+[ext_resource type="Script" uid="uid://1y68eq1bha7f" path="res://Scripts/Dialogue.gd" id="6_bf53h"]
 [ext_resource type="Script" uid="uid://dfdakg40och7v" path="res://Scripts/MapGeneration.gd" id="6_fgofq"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkmwl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fgofq"]
+radius = 225.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_6ofgj"]
-radius = 25.0
+radius = 50.0
 
 [node name="Game" type="Node2D" unique_id=636233841]
 
 [node name="Player" parent="." unique_id=804682344 instance=ExtResource("1_iukft")]
-position = Vector2(250, 0)
+position = Vector2(150, 0)
 
 [node name="Weapon" type="Node2D" parent="Player" unique_id=495071157]
 script = ExtResource("2_kldst")
@@ -23,21 +30,54 @@ script = ExtResource("2_kldst")
 texture_filter = 1
 position = Vector2(175, 0)
 scale = Vector2(3, 3)
+texture = ExtResource("3_2irst")
+flip_h = true
 
 [node name="WeaponMuzzle" type="Node2D" parent="Player/Weapon/Sprite" unique_id=852833758]
-position = Vector2(32, -3.5)
+position = Vector2(15, -9)
 scale = Vector2(0.19999999, 0.19999999)
 
+[node name="Area2D" type="Area2D" parent="Player/Weapon/Sprite/WeaponMuzzle" unique_id=204723412]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Sprite/WeaponMuzzle/Area2D" unique_id=1178588697]
+position = Vector2(17.5, 0)
+shape = SubResource("CircleShape2D_pkmwl")
+
+[node name="MuzzleArea" type="Area2D" parent="Player/Weapon/Sprite/WeaponMuzzle" unique_id=1617647750]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Sprite/WeaponMuzzle/MuzzleArea" unique_id=2108086935]
+position = Vector2(-10, 0)
+shape = SubResource("CircleShape2D_pkmwl")
+
+[node name="BodyArea" type="Area2D" parent="Player/Weapon/Sprite/WeaponMuzzle" unique_id=1631113230]
+position = Vector2(-175, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Sprite/WeaponMuzzle/BodyArea" unique_id=1490590120]
+shape = SubResource("CircleShape2D_pkmwl")
+
+[node name="CasingEject" type="Node2D" parent="Player/Weapon/Sprite" unique_id=2060010734]
+position = Vector2(-5, -10)
+
+[node name="AttackArea" type="Area2D" parent="Player/Weapon" unique_id=1733806603]
+position = Vector2(130, 0)
+scale = Vector2(0.59999996, 0.59999996)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/AttackArea" unique_id=1514051134]
+position = Vector2(-215, 0)
+shape = SubResource("CircleShape2D_fgofq")
+
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=482107176]
-limit_left = 0
-limit_top = 0
-limit_right = 0
-limit_bottom = 0
-limit_smoothed = true
 position_smoothing_enabled = true
-script = ExtResource("4_7lihs")
+position_smoothing_speed = 7.5
 
 [node name="PlayerUI" type="CanvasLayer" parent="Player" unique_id=691979265]
+script = ExtResource("4_2irst")
 
 [node name="BloodMeter" parent="Player/PlayerUI" unique_id=1013521142 instance=ExtResource("4_kldst")]
 z_index = 100
@@ -92,6 +132,58 @@ theme_override_font_sizes/font_size = 50
 text = "Weapon"
 horizontal_alignment = 1
 
+[node name="Dialogue" type="ColorRect" parent="Player/PlayerUI" unique_id=1384451218]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -225.0
+offset_right = 600.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.13725491, 0.13725491, 0.13725491, 0.49019608)
+script = ExtResource("6_bf53h")
+
+[node name="Background" type="ColorRect" parent="Player/PlayerUI/Dialogue" unique_id=2109035725]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -587.5
+offset_top = -100.0
+offset_right = 587.5
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13725491, 0.13725491, 0.13725491, 0.29411766)
+
+[node name="Label" type="Label" parent="Player/PlayerUI/Dialogue/Background" unique_id=1876137984]
+layout_mode = 0
+offset_right = 1175.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 35
+text = "You can use WASD to walk"
+
+[node name="Informations" type="Label" parent="Player/PlayerUI" unique_id=1509841320]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -181.5
+offset_right = 181.5
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 75
+text = "No Ammo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Area2D" type="Area2D" parent="Player" unique_id=1529974057]
 position = Vector2(125, 0)
 script = ExtResource("5_fgofq")
@@ -100,7 +192,6 @@ script = ExtResource("5_fgofq")
 shape = SubResource("CircleShape2D_6ofgj")
 
 [node name="MapOld" type="TileMapLayer" parent="." unique_id=1980457329]
-visible = false
 z_index = -1
 texture_filter = 1
 position = Vector2(-960, -540)
@@ -124,7 +215,7 @@ position = Vector2(240, 100000)
 script = ExtResource("6_fgofq")
 
 [node name="GroundLayer" type="TileMapLayer" parent="Map" unique_id=111368343]
-z_index = -1
+z_index = -10
 texture_filter = 1
 scale = Vector2(4, 4)
 tile_set = ExtResource("5_7lihs")
@@ -133,3 +224,7 @@ tile_set = ExtResource("5_7lihs")
 texture_filter = 1
 scale = Vector2(4, 4)
 tile_set = ExtResource("5_7lihs")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1418206931]
+
+[node name="BloodDecal" type="Node2D" parent="." unique_id=450150362]

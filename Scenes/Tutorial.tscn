@@ -1,0 +1,224 @@
+[gd_scene format=4 uid="uid://d3tj0v7jawewf"]
+
+[ext_resource type="PackedScene" uid="uid://dqnl5v3fmsv2q" path="res://Player.tscn" id="1_x7a1n"]
+[ext_resource type="Script" uid="uid://bruibmhjoeb4f" path="res://Scripts/Weapon.gd" id="2_vv0ms"]
+[ext_resource type="Texture2D" uid="uid://cm25lvb6r5d63" path="res://Sprites/Weapon2.png" id="3_hxa32"]
+[ext_resource type="Script" uid="uid://dwcy6a5l5dvoo" path="res://Scripts/PlayerUI.gd" id="4_dlght"]
+[ext_resource type="PackedScene" uid="uid://bvhau7iciu80s" path="res://BloodMeter.tscn" id="5_8i65c"]
+[ext_resource type="Script" uid="uid://bi3rli4kqy3dx" path="res://Scripts/DoorBreaking.gd" id="6_m35rq"]
+[ext_resource type="Script" uid="uid://1y68eq1bha7f" path="res://Scripts/Dialogue.gd" id="6_vv0ms"]
+[ext_resource type="PackedScene" uid="uid://dowwxulqe0ddx" path="res://WeaponPickup.tscn" id="7_hxa32"]
+[ext_resource type="TileSet" uid="uid://dhrnwr8wtj631" path="res://TileSet.tres" id="7_sgy12"]
+[ext_resource type="PackedScene" uid="uid://bfd62qwox0q1o" path="res://Dummy.tscn" id="10_dlght"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_538ju"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_su8sl"]
+radius = 225.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6r586"]
+radius = 50.0
+
+[node name="Tutorial" type="Node2D" unique_id=290193876]
+
+[node name="Player" parent="." unique_id=804682344 instance=ExtResource("1_x7a1n")]
+position = Vector2(150, 0)
+
+[node name="Weapon" type="Node2D" parent="Player" unique_id=1677954415]
+script = ExtResource("2_vv0ms")
+
+[node name="Sprite" type="Sprite2D" parent="Player/Weapon" unique_id=406444165]
+texture_filter = 1
+position = Vector2(175, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("3_hxa32")
+
+[node name="WeaponMuzzle" type="Node2D" parent="Player/Weapon/Sprite" unique_id=1752616379]
+position = Vector2(32, -3.5)
+scale = Vector2(0.19999999, 0.19999999)
+
+[node name="Area2D" type="Area2D" parent="Player/Weapon/Sprite/WeaponMuzzle" unique_id=307662874]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Sprite/WeaponMuzzle/Area2D" unique_id=322791485]
+position = Vector2(17.5, 0)
+shape = SubResource("CircleShape2D_538ju")
+
+[node name="MuzzleArea" type="Area2D" parent="Player/Weapon/Sprite/WeaponMuzzle" unique_id=1324120779]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Sprite/WeaponMuzzle/MuzzleArea" unique_id=1165300765]
+position = Vector2(-10, 0)
+shape = SubResource("CircleShape2D_538ju")
+
+[node name="BodyArea" type="Area2D" parent="Player/Weapon/Sprite/WeaponMuzzle" unique_id=1099321616]
+position = Vector2(-175, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Sprite/WeaponMuzzle/BodyArea" unique_id=336045882]
+shape = SubResource("CircleShape2D_538ju")
+
+[node name="CasingEject" type="Node2D" parent="Player/Weapon/Sprite" unique_id=966703563]
+position = Vector2(7.5, -5)
+
+[node name="AttackArea" type="Area2D" parent="Player/Weapon" unique_id=2082520857]
+position = Vector2(130, 0)
+scale = Vector2(0.59999996, 0.59999996)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/AttackArea" unique_id=1416400044]
+position = Vector2(-215, 0)
+shape = SubResource("CircleShape2D_su8sl")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=686957867]
+position_smoothing_enabled = true
+position_smoothing_speed = 7.5
+
+[node name="PlayerUI" type="CanvasLayer" parent="Player" unique_id=207993331]
+script = ExtResource("4_dlght")
+
+[node name="BloodMeter" parent="Player/PlayerUI" unique_id=1013521142 instance=ExtResource("5_8i65c")]
+z_index = 100
+offset_left = 840.0
+offset_right = 940.0
+
+[node name="WeaponInfo" type="ColorRect" parent="Player/PlayerUI" unique_id=878954402]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_right = 450.0
+grow_vertical = 0
+color = Color(0.21710122, 0.21710122, 0.21710122, 1)
+
+[node name="Ammo" type="Label" parent="Player/PlayerUI/WeaponInfo" unique_id=1548961677]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -75.0
+offset_right = 200.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "30/30"
+horizontal_alignment = 1
+
+[node name="Mags" type="Label" parent="Player/PlayerUI/WeaponInfo" unique_id=1005060881]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -75.0
+offset_right = 399.99994
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "5/5"
+horizontal_alignment = 1
+
+[node name="Name" type="Label" parent="Player/PlayerUI/WeaponInfo" unique_id=1830492594]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -150.0
+offset_right = 424.99982
+offset_bottom = -74.99997
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "Weapon"
+horizontal_alignment = 1
+
+[node name="Dialogue" type="ColorRect" parent="Player/PlayerUI" unique_id=1124536433]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -225.0
+offset_right = 600.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.13725491, 0.13725491, 0.13725491, 0.49019608)
+script = ExtResource("6_vv0ms")
+
+[node name="Background" type="ColorRect" parent="Player/PlayerUI/Dialogue" unique_id=1374626781]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -587.5
+offset_top = -100.0
+offset_right = 587.5
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13725491, 0.13725491, 0.13725491, 0.29411766)
+
+[node name="Label" type="Label" parent="Player/PlayerUI/Dialogue/Background" unique_id=1158732869]
+custom_maximum_size = Vector2(1175, 200)
+layout_mode = 0
+offset_right = 1175.0
+offset_bottom = 200.0
+theme_override_font_sizes/font_size = 33
+text = "You can use WASD to walk."
+autowrap_mode = 2
+
+[node name="Informations" type="Label" parent="Player/PlayerUI" unique_id=72811783]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -181.5
+offset_right = 181.5
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 75
+text = "No Ammo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="Player" unique_id=2027665889]
+position = Vector2(125, 0)
+script = ExtResource("6_m35rq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=352779873]
+shape = SubResource("CircleShape2D_6r586")
+
+[node name="Map" type="Node2D" parent="." unique_id=860891678]
+
+[node name="GroundLayer" type="TileMapLayer" parent="Map" unique_id=198997261]
+z_index = -10
+texture_filter = 1
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAIAAAAAAAAAAAAAAAIAAAD//wAAAAAAAAIAAAD/////AAAAAAIAAAAAAP7/AAAAAAIAAAAAAAEAAAAAAAIAAAAAAP3/AAAAAAIAAAABAP//AAAAAAIAAAACAP//AAAAAAIAAAD+////AAAAAAIAAAD+/wAAAAAAAAIAAAD+/wEAAAAAAAIAAAD//wEAAAAAAAIAAAABAAEAAAAAAAIAAAACAAEAAAAAAAIAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAABAP7/AAAAAAIAAAACAP3/AAAAAAIAAAACAP7/AAAAAAIAAAABAP3/AAAAAAIAAAD///3/AAAAAAIAAAD+//3/AAAAAAIAAAD+//7/AAAAAAIAAAD///7/AAAAAAIAAAAAAPz/AAAAAAIAAAAAAAIAAAAAAAIAAAD//wIAAAAAAAIAAAD+/wIAAAAAAAIAAAD9/wIAAAAAAAIAAAD9/wEAAAAAAAIAAAD9/wAAAAAAAAIAAAD9////AAAAAAIAAAD9//7/AAAAAAIAAAD9//3/AAAAAAIAAAD+//z/AAAAAAIAAAD///z/AAAAAAIAAAD9//z/AAAAAAIAAAABAPz/AAAAAAIAAAACAPz/AAAAAAIAAAADAPz/AAAAAAIAAAADAP3/AAAAAAIAAAADAP7/AAAAAAIAAAADAP//AAAAAAIAAAADAAAAAAAAAAIAAAADAAEAAAAAAAIAAAADAAIAAAAAAAIAAAACAAIAAAAAAAIAAAABAAIAAAAAAAIAAAAEAP//AAAAAAIAAAAFAP//AAAAAAIAAAAGAP//AAAAAAIAAAAHAP//AAAAAAIAAAAIAP//AAAAAAIAAAAJAP//AAAAAAIAAAAKAP//AAAAAAIAAAALAP//AAAAAAIAAAAFAP7/AAAAAAIAAAAFAP3/AAAAAAIAAAAFAPz/AAAAAAIAAAAGAPz/AAAAAAIAAAAHAPz/AAAAAAIAAAAIAPz/AAAAAAIAAAAJAPz/AAAAAAIAAAAKAPz/AAAAAAIAAAALAPz/AAAAAAIAAAALAP3/AAAAAAIAAAALAP7/AAAAAAIAAAALAAAAAAAAAAIAAAALAAEAAAAAAAIAAAALAAIAAAAAAAIAAAAKAAIAAAAAAAIAAAAJAAIAAAAAAAIAAAAIAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAGAAIAAAAAAAIAAAAFAAIAAAAAAAIAAAAFAAEAAAAAAAIAAAAFAAAAAAAAAAIAAAAHAAAAAAAAAAIAAAAHAAEAAAAAAAIAAAAGAAEAAAAAAAIAAAAGAAAAAAAAAAIAAAAIAP7/AAAAAAIAAAAHAP7/AAAAAAIAAAAHAP3/AAAAAAIAAAAGAP7/AAAAAAIAAAAIAP3/AAAAAAIAAAAGAP3/AAAAAAIAAAAJAP3/AAAAAAIAAAAKAP3/AAAAAAIAAAAKAP7/AAAAAAIAAAAJAP7/AAAAAAIAAAAJAAAAAAAAAAIAAAAIAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAAKAAEAAAAAAAIAAAAJAAEAAAAAAAIAAAAIAAEAAAAAAAIAAAAMAP//AAAAAAIAAAANAPz/AAAAAAIAAAANAP3/AAAAAAIAAAANAP7/AAAAAAIAAAANAP//AAAAAAIAAAANAAAAAAAAAAIAAAANAAEAAAAAAAIAAAANAAIAAAAAAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAAAAAIAAAAQAAIAAAAAAAIAAAARAAIAAAAAAAIAAAASAAIAAAAAAAIAAAATAAIAAAAAAAIAAAAOAP//AAAAAAIAAAAPAP//AAAAAAIAAAAQAP//AAAAAAIAAAARAP//AAAAAAIAAAASAP//AAAAAAIAAAATAP//AAAAAAIAAAATAAAAAAAAAAIAAAATAAEAAAAAAAIAAAASAAEAAAAAAAIAAAARAAEAAAAAAAIAAAAQAAEAAAAAAAIAAAAPAAAAAAAAAAIAAAAOAAAAAAAAAAIAAAAQAAAAAAAAAAIAAAARAAAAAAAAAAIAAAASAAAAAAAAAAIAAAAPAAEAAAAAAAIAAAAOAAEAAAAAAAIAAAAOAP7/AAAAAAIAAAAOAP3/AAAAAAIAAAAOAPz/AAAAAAIAAAAPAPz/AAAAAAIAAAAQAPz/AAAAAAIAAAARAPz/AAAAAAIAAAARAP3/AAAAAAIAAAAQAP3/AAAAAAIAAAAQAP7/AAAAAAIAAAAPAP7/AAAAAAIAAAAPAP3/AAAAAAIAAAARAP7/AAAAAAIAAAASAP7/AAAAAAIAAAASAP3/AAAAAAIAAAASAPz/AAAAAAIAAAATAPz/AAAAAAIAAAATAP3/AAAAAAIAAAATAP7/AAAAAAIAAAA=")
+tile_set = ExtResource("7_sgy12")
+
+[node name="WallLayer" type="TileMapLayer" parent="Map" unique_id=1969257929]
+texture_filter = 1
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAD9//v/AAABAAAAAAD+//v/AAABAAAAAAD///v/AAABAAAAAAAAAPv/AAABAAAAAAABAPv/AAABAAAAAAACAPv/AAABAAAAAAADAPv/AAABAAAAAAAEAPv/AAACAAAAAAAFAPv/AAABAAAAAAAGAPv/AAABAAAAAAAHAPv/AAABAAAAAAAIAPv/AAABAAAAAAAJAPv/AAABAAAAAAAKAPv/AAABAAAAAAALAPv/AAABAAAAAAAMAPv/AAACAAAAAAANAPv/AAABAAAAAAAOAPv/AAABAAAAAAAPAPv/AAABAAAAAAAQAPv/AAABAAAAAAARAPv/AAABAAAAAAASAPv/AAABAAAAAAATAPv/AAABAAAAAAD9/wMAAAABAAAAAAD+/wMAAAABAAAAAAD//wMAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAACAAMAAAABAAAAAAADAAMAAAABAAAAAAAEAAMAAAABAAAAAAAFAAMAAAABAAAAAAAGAAMAAAABAAAAAAAHAAMAAAABAAAAAAAIAAMAAAABAAAAAAAJAAMAAAABAAAAAAAKAAMAAAABAAAAAAALAAMAAAABAAAAAAAMAAMAAAABAAAAAAANAAMAAAABAAAAAAAOAAMAAAABAAAAAAAPAAMAAAABAAAAAAAQAAMAAAABAAAAAAARAAMAAAABAAAAAAASAAMAAAABAAAAAAATAAMAAAABAAAAAAAUAPz/AAACAAEAAAAUAP3/AAACAAEAAAAUAP7/AAACAAEAAAAUAP//AAACAAEAAAAUAAAAAAACAAEAAAAUAAEAAAACAAEAAAAUAAIAAAACAAEAAAAMAPz/AAACAAEAAAAMAP3/AAACAAEAAAAMAP7/AAACAAEAAAAMAP//AAADAAEAAAAMAAAAAAACAAEAAAAMAAEAAAACAAEAAAAMAAIAAAACAAEAAAAEAPz/AAACAAEAAAAEAP3/AAACAAEAAAAEAP7/AAACAAEAAAAEAP//AAADAAEAAAAEAAAAAAACAAEAAAAEAAEAAAACAAEAAAAEAAIAAAACAAEAAAD8//z/AAACAAEAAAD8//3/AAACAAEAAAD8//7/AAACAAEAAAD8////AAACAAEAAAD8/wAAAAACAAEAAAD8/wEAAAACAAEAAAD8/wIAAAACAAEAAAD8//v/AAAAAAMAAAAUAPv/AAABAAMAAAAUAAMAAAADAAAAAAD8/wMAAAAAAAAAAAA=")
+tile_set = ExtResource("7_sgy12")
+
+[node name="WeaponPickup" parent="." unique_id=1663309926 instance=ExtResource("7_hxa32")]
+z_index = -5
+position = Vector2(375, -400)
+rotation = 0.17453292
+weaponName = "Weapon4"
+
+[node name="Dummy" parent="." unique_id=414161132 instance=ExtResource("10_dlght")]
+position = Vector2(778, -306)
+
+[node name="Dummy2" parent="." unique_id=794329992 instance=ExtResource("10_dlght")]
+position = Vector2(1080, -432)
+
+[node name="Dummy3" parent="." unique_id=1455501479 instance=ExtResource("10_dlght")]
+position = Vector2(1415, -283)

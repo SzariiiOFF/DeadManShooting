@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfd62qwox0q1o"]
+
+[ext_resource type="Texture2D" uid="uid://0ustqvoh06bn" path="res://icon.svg" id="1_0o31p"]
+[ext_resource type="Script" uid="uid://dxrsv2ovqu55c" path="res://Scripts/DummyScript.gd" id="1_eo5lk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkmwl"]
+size = Vector2(125, 125)
+
+[node name="Dummy" type="StaticBody2D" unique_id=414161132]
+script = ExtResource("1_eo5lk")
+metadata/Enemy = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1115779880]
+texture = ExtResource("1_0o31p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=348211873]
+shape = SubResource("RectangleShape2D_pkmwl")

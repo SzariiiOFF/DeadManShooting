@@ -1,5 +1,7 @@
 extends Node2D
 
+var sceneNode
+
 var GroundLayer
 var WallLayer
 
@@ -8,17 +10,22 @@ var height = 5
 
 var Random
 
+var Enemy
+
 func _ready() -> void:
+	var rootNode = get_tree().root
+	sceneNode = rootNode.get_child(0)
+	
 	GroundLayer = get_node("GroundLayer")
 	WallLayer = get_node("WallLayer")
+	
 	Random = RandomNumberGenerator.new()
+	Enemy = preload("res://Enemy.tscn")
+	
 	GenerateMap()
 
 func GenerateMap() -> void:
-	#GenerateSquareRoom(10, Vector2(-2, -2))
-	#GenerateSquareRoom(10, Vector2(-1 + 10, -1 + 10))
 	GenerateRoom(5, Vector2(0, 0), Vector2(1, 0))
-	#GroundLayer.set_cell(Vector2(3, -2), 0, Vector2(0, 2))
 			
 func GenerateSquareRoom(size: int, position: Vector2) -> void:
 	
@@ -44,9 +51,38 @@ func GenerateSquareRoom(size: int, position: Vector2) -> void:
 	print(WallLayer.get_cell_source_id(Vector2(position.x - 1, position.y)))
 
 var rooms = 0
-var maxRooms = 5
+var maxRooms = 15
+var startingRoom = true
 
-func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:	
+func spawnEnemy(roomPos: Vector2, roomSize: int):
+	var enemiesToSpawn = Random.randi_range(1, roomSize / 2)
+	roomSize -= 1
+	
+	for i in range(1):
+		var posX = Random.randi_range(0, roomSize)
+		var posY = Random.randi_range(0, roomSize)
+		#var spawnPos = Vector2(GroundLayer.to_global(GroundLayer.map_to_local(Vector2(roomPos.x + posX, roomPos.y + posY))))
+		var spawnPos = Vector2(GroundLayer.to_global(GroundLayer.map_to_local(roomPos)))
+		
+		var enemyToSpawn = Enemy.instantiate()
+		enemyToSpawn.global_position = spawnPos
+
+		sceneNode.get_node("Enemies").add_child(enemyToSpawn)
+		#enemyToSpawn.global_position = spawnPos
+
+func _process(delta: float) -> void:
+	SpawnEnemies()
+
+func SpawnEnemies() -> void:
+	if arrayVector.size() <= 0: return
+	for i in arrayVector:
+		spawnEnemy(i, 5)
+	
+	arrayVector.clear()
+
+var arrayVector = []
+
+func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:
 	### Floor ###
 	var sizeTop = size / 2
 	var sizeBottom = size - sizeTop - 1
@@ -96,6 +132,13 @@ func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:
 			
 		if !WallLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y - sizeTop + y)) == Vector2i(3, 1):
 			WallLayer.set_cell(Vector2(newPos.x + size, newPos.y - sizeTop + y), 0, Vector2i(2, 1))
+			
+	
+	### Enemy Spawning ##
+	#if !startingRoom:
+		#spawnEnemy(Vector2(newPos.x + 1, newPos.y - sizeTop + 1), size)
+	#startingRoom = false
+	### Enemy Spawning ##
 	
 	## Top Left Corner ##
 	if WallLayer.get_cell_atlas_coords(Vector2(newPos.x, newPos.y - sizeTop - 1)) == Vector2i(1, 0) and WallLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y - sizeTop)) == Vector2i(2, 1):
@@ -187,33 +230,42 @@ func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:
 		var NewDoorDirection = Vector2i.ZERO
 		var NewRoomPosition = Vector2i.ZERO
 		var NewRoomDirection = Vector2i.ZERO
+		var CreateJustDoor = false
 		
 		while true:
 			var doorDirection = randi_range(0, 3)
 			
 			if doorDirection == 0:
-				if GroundLayer.get_cell_source_id(Vector2(newPos.x - 1, newPos.y)):
+				if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x - 1, newPos.y)) == Vector2i(-1, -1):
+					if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x - 2, newPos.y)) == Vector2i(0, 2):
+						CreateJustDoor = true
 					NewDoorPosition = Vector2i(newPos.x - 1, newPos.y)
 					NewDoorDirection = Vector2i(3, 1)
 					NewRoomPosition = Vector2i(newPos.x - 2, newPos.y)
 					NewRoomDirection = Vector2i(-1, 0)
 					break
 			elif doorDirection == 1:
-				if GroundLayer.get_cell_source_id(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 1)):
+				if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 1)) == Vector2i(-1, -1):
+					if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x + sizeTop, newPos.y - sizeTop - 2)) == Vector2i(0, 2):
+						CreateJustDoor = true
 					NewDoorPosition = Vector2i(newPos.x + sizeTop, newPos.y - sizeTop - 1)
 					NewDoorDirection = Vector2i(0, 1)
 					NewRoomPosition = Vector2i(newPos.x + sizeTop, newPos.y - sizeTop - 2)
 					NewRoomDirection = Vector2i(0, 1)
 					break
 			elif doorDirection == 2:
-				if GroundLayer.get_cell_source_id(Vector2(newPos.x + size, newPos.y)):
+				if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x + size, newPos.y)) == Vector2i(-1, -1):
+					if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x + size + 1, newPos.y)) == Vector2i(0, 2):
+						CreateJustDoor = true
 					NewDoorPosition = Vector2i(newPos.x + size, newPos.y)
 					NewDoorDirection = Vector2i(3, 1)
 					NewRoomPosition = Vector2i(newPos.x + size + 1, newPos.y)
 					NewRoomDirection = Vector2i(1, 0)
 					break
 			else:
-				if GroundLayer.get_cell_source_id(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 1)):
+				if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 1)) == Vector2i(-1, -1):
+					if GroundLayer.get_cell_atlas_coords(Vector2(newPos.x + sizeTop, newPos.y + sizeBottom + 2)) == Vector2i(0, 2):
+						CreateJustDoor = true
 					NewDoorPosition = Vector2i(newPos.x + sizeTop, newPos.y + sizeBottom + 1)
 					NewDoorDirection = Vector2i(0, 1)
 					NewRoomPosition = Vector2i(newPos.x + sizeTop, newPos.y + sizeBottom + 2)
@@ -224,8 +276,25 @@ func GenerateRoom(size: int, position: Vector2, direction: Vector2) -> void:
 				break
 			
 			tries += 1
+			
+		var EnemySpawnPos = Vector2i.ZERO
+		
+		if NewRoomDirection == Vector2i(-1, 0):
+			EnemySpawnPos = Vector2i(NewRoomPosition.x - sizeTop, NewRoomPosition.y)
+		elif NewRoomDirection == Vector2i(0, 1):
+			EnemySpawnPos = Vector2i(NewRoomPosition.x, NewRoomPosition.y - sizeTop)
+		elif NewRoomDirection == Vector2i(1, 0):
+			EnemySpawnPos = Vector2i(NewRoomPosition.x + sizeTop, NewRoomPosition.y)
+		else:
+			EnemySpawnPos = Vector2i(NewRoomPosition.x, NewRoomPosition.y + sizeTop)
+		
+		if CreateJustDoor:
+			GroundLayer.set_cell(NewDoorPosition, 0, Vector2i(0, 2))
+			WallLayer.set_cell(NewDoorPosition, 0, NewDoorDirection)
+			return
 		
 		if !NewRoomDirection == Vector2i.ZERO:
+			arrayVector.append(EnemySpawnPos)
 			GroundLayer.set_cell(NewDoorPosition, 0, Vector2i(0, 2))
 			WallLayer.set_cell(NewDoorPosition, 0, NewDoorDirection)
 			rooms += 1

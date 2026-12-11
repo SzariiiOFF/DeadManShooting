@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://s61bbv1fbk2p"]
+
+[ext_resource type="Script" uid="uid://c52or78f0oixy" path="res://Scripts/BulletCasingScript.gd" id="1_d6ute"]
+[ext_resource type="Texture2D" uid="uid://bpue4mgy2xebq" path="res://Sprites/Trash/Bullet01.png" id="2_ua1k5"]
+
+[node name="BulletCasing" type="Node2D" unique_id=529421319]
+z_index = -8
+position = Vector2(960, 560)
+script = ExtResource("1_d6ute")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=605144777]
+texture_filter = 1
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("2_ua1k5")
