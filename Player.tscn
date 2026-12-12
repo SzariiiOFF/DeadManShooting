@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dqnl5v3fmsv2q"]
 
 [ext_resource type="Script" uid="uid://cfygreyejrioy" path="res://Scripts/PlayerScript.gd" id="1_kpjcp"]
-[ext_resource type="Texture2D" uid="uid://0ustqvoh06bn" path="res://icon.svg" id="2_kne1u"]
+[ext_resource type="Texture2D" uid="uid://cqmdsrv4nslri" path="res://Sprites/player/playerSprite.png" id="2_kpjcp"]
+[ext_resource type="Script" uid="uid://du25poemflvb2" path="res://Scripts/LookAtMouse.gd" id="3_kne1u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pkmwl"]
 radius = 25.0
@@ -12,7 +13,10 @@ wall_min_slide_angle = 0.0
 script = ExtResource("1_kpjcp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1765344489]
-texture = ExtResource("2_kne1u")
+texture_filter = 1
+scale = Vector2(5, 5)
+texture = ExtResource("2_kpjcp")
+script = ExtResource("3_kne1u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=58174157]
 shape = SubResource("CircleShape2D_pkmwl")
