@@ -49,6 +49,9 @@ var WeaponBodyCollision
 
 var attackArea
 
+var reloadSfx
+var shootingSfx
+
 func _ready() -> void:
 	Player = get_parent()
 	WeaponInfo = Player.get_node("PlayerUI/WeaponInfo")
@@ -69,6 +72,9 @@ func _ready() -> void:
 	WeaponBodyCollision = weaponMuzzle.get_node("BodyArea")
 	
 	attackArea = get_node("AttackArea")
+	
+	reloadSfx = get_node("AudioStreamPlayer2D")
+	shootingSfx = get_node("AudioStreamPlayer2D2")
 
 func _process(delta: float) -> void:
 	if visible == false: return
@@ -219,6 +225,7 @@ func KeyFunctions() -> void:
 			reloadHold = true
 			reloadLeft = reloadSpeed
 			mags -= 1
+			reloadSfx.play()
 			
 			var emptyMag = magAsset.instantiate()
 			emptyMag.global_position = weaponSprite.get_node("CasingEject").global_position
@@ -267,6 +274,7 @@ var bulletCasingAsset = preload("res://BulletCasing.tscn")
 func Shoot() -> void:
 	if ammo > 0:
 		ammo -= 1
+		shootingSfx.play()
 	else:
 		Player.get_node("PlayerUI").DisplayInfo("NO AMMO")
 		return

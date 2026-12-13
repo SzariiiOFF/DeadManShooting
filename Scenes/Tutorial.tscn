@@ -330,3 +330,5 @@ position = Vector2(1080, -432)
 
 [node name="Dummy3" parent="." unique_id=1455501479 instance=ExtResource("10_dlght")]
 position = Vector2(1415, -283)
+
+[node name="BloodDecal" type="Node2D" parent="." unique_id=1458051573]

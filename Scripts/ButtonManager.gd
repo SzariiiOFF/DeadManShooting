@@ -11,9 +11,11 @@ func _onPlayPressed() -> void:
 	var settings = config.load("user://tutorial.cfg")
 	
 	if settings != OK:
-		get_tree().change_scene_to_file("res://Scenes/Tutorial.tscn")
+		##get_tree().change_scene_to_file("res://Scenes/Tutorial.tscn")
+		get_tree().change_scene_to_file("res://Scenes/Game.tscn")
 	else:
 		## Add asking for tutorial ##
+		## Implemented the tutorial into main game as a hail mary to make it semi playable as its 5am
 		get_tree().change_scene_to_file("res://Scenes/Game.tscn")
 
 func _onSettingsPressed() -> void:

@@ -2,12 +2,27 @@
 
 [ext_resource type="Script" uid="uid://cbasdkevh5kle" path="res://Scripts/BulletScript.gd" id="1_4s4u5"]
 [ext_resource type="Texture2D" uid="uid://bpue4mgy2xebq" path="res://Sprites/Trash/Bullet01.png" id="2_4s4u5"]
+[ext_resource type="Script" uid="uid://d0f2rx647nk1m" path="res://tracer.gd" id="3_7281b"]
+
+[sub_resource type="Curve" id="Curve_bwa3h"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_xd2ds"]
+colors = PackedColorArray(0.9933676, 0.9933675, 1.4631748e-05, 1, 1, 1, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pkmwl"]
 radius = 12.0
 
 [node name="Bullet" type="Area2D" unique_id=1375497694]
 script = ExtResource("1_4s4u5")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2088553470]
+top_level = true
+width = 4.0
+width_curve = SubResource("Curve_bwa3h")
+gradient = SubResource("Gradient_xd2ds")
+script = ExtResource("3_7281b")
 
 [node name="Outline" type="Sprite2D" parent="." unique_id=63127500]
 modulate = Color(0.5882353, 0.5882353, 0.5882353, 1)

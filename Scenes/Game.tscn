@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://bruibmhjoeb4f" path="res://Scripts/Weapon.gd" id="2_kldst"]
 [ext_resource type="Texture2D" uid="uid://fqgaq43tidj5" path="res://Sprites/Weapon5.png" id="3_2irst"]
 [ext_resource type="Script" uid="uid://dwcy6a5l5dvoo" path="res://Scripts/PlayerUI.gd" id="4_2irst"]
+[ext_resource type="AudioStream" uid="uid://c5ivpwnaivle4" path="res://Sounds/fasterPistolReload.wav" id="4_dahhg"]
 [ext_resource type="PackedScene" uid="uid://bvhau7iciu80s" path="res://BloodMeter.tscn" id="4_kldst"]
+[ext_resource type="AudioStream" uid="uid://dxif4p4gojqcu" path="res://Sounds/pistolGunshot.wav" id="5_3so38"]
 [ext_resource type="TileSet" uid="uid://dhrnwr8wtj631" path="res://TileSet.tres" id="5_7lihs"]
 [ext_resource type="Script" uid="uid://bi3rli4kqy3dx" path="res://Scripts/DoorBreaking.gd" id="5_fgofq"]
 [ext_resource type="Script" uid="uid://1y68eq1bha7f" path="res://Scripts/Dialogue.gd" id="6_bf53h"]
@@ -71,6 +73,12 @@ scale = Vector2(0.59999996, 0.59999996)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/AttackArea" unique_id=1514051134]
 position = Vector2(-215, 0)
 shape = SubResource("CircleShape2D_fgofq")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Player/Weapon" unique_id=938100542]
+stream = ExtResource("4_dahhg")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="Player/Weapon" unique_id=234096050]
+stream = ExtResource("5_3so38")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=482107176]
 position_smoothing_enabled = true
@@ -228,3 +236,14 @@ tile_set = ExtResource("5_7lihs")
 [node name="Enemies" type="Node2D" parent="." unique_id=1418206931]
 
 [node name="BloodDecal" type="Node2D" parent="." unique_id=450150362]
+
+[node name="Tutorial" type="RichTextLabel" parent="." unique_id=510839520]
+offset_top = -138.0
+offset_right = 340.0
+offset_bottom = -41.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "[i][b]WASD[/b] to move
+[b]Shift[/b] to dash, dash to break doors
+[b]Left Mouse button[/b] to shoot, Right to melee
+"

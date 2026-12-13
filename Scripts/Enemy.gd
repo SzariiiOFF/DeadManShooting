@@ -15,7 +15,10 @@ var navigationAgent
 var bloodDecal1 = preload("res://Sprites/Blood1.png")
 var bloodDecal2 = preload("res://Sprites/Blood2.png")
 var bloodScript = preload("res://Scripts/BloodScript.gd")
+var corpse = preload("res://Sprites/enemies/Enemy1dead.png")
 var BloodDecalNode
+
+var EnemySprite
 
 var Random
 
@@ -34,6 +37,7 @@ func _ready() -> void:
 	DetectionArea = get_node("DetectionArea")
 	Raycast = get_node("Vision")
 	#LastSeenPosition = global_position
+	EnemySprite = get_node("Sprite2D")
 	
 func _process(delta: float) -> void:
 	Raycast.target_position = Player.global_position - global_position
