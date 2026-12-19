@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="MFGGameJam"
+config/name="DeadManWalking"
 run/main_scene="res://Scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -24,6 +24,10 @@ window/stretch/mode="viewport"
 [dotnet]
 
 project/assembly_name="MFGGameJam"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [physics]
 

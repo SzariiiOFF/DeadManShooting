@@ -200,6 +200,7 @@ script = ExtResource("5_fgofq")
 shape = SubResource("CircleShape2D_6ofgj")
 
 [node name="MapOld" type="TileMapLayer" parent="." unique_id=1980457329]
+visible = false
 z_index = -1
 texture_filter = 1
 position = Vector2(-960, -540)
@@ -236,14 +237,3 @@ tile_set = ExtResource("5_7lihs")
 [node name="Enemies" type="Node2D" parent="." unique_id=1418206931]
 
 [node name="BloodDecal" type="Node2D" parent="." unique_id=450150362]
-
-[node name="Tutorial" type="RichTextLabel" parent="." unique_id=510839520]
-offset_top = -138.0
-offset_right = 340.0
-offset_bottom = -41.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-bbcode_enabled = true
-text = "[i][b]WASD[/b] to move
-[b]Shift[/b] to dash, dash to break doors
-[b]Left Mouse button[/b] to shoot, Right to melee
-"
