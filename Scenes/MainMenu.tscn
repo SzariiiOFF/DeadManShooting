@@ -136,8 +136,54 @@ popup/item_1/id = 1
 popup/item_2/text = "Borderless"
 popup/item_2/id = 2
 
+[node name="QuickTutorial" type="ColorRect" parent="." unique_id=1186910146]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+
+[node name="PlayButton" type="Button" parent="QuickTutorial" unique_id=2004428818]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -230.0
+offset_right = 250.0
+offset_bottom = -80.00043
+grow_horizontal = 2
+grow_vertical = 0
+text = "Play"
+
+[node name="Text" type="Label" parent="QuickTutorial" unique_id=1405815483]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -375.0
+offset_top = -200.0
+offset_right = 375.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "WSAD to walk
+Left Click to shoot
+Right Click to mele attack
+Shift to Dash
+
+Dashing is the only way to break doors"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="MainMenu/Play" to="MainMenu/ButtonManager" method="_onPlayPressed"]
 [connection signal="pressed" from="MainMenu/Settings" to="MainMenu/ButtonManager" method="_onSettingsPressed"]
 [connection signal="pressed" from="MainMenu/Quit" to="MainMenu/ButtonManager" method="_onQuitPressed"]
 [connection signal="item_selected" from="Settings/ResolutionDropdown" to="Settings/SettingsManager" method="_onResolutionDropdownItemSelected"]
 [connection signal="item_selected" from="Settings/WindowModeDropdown" to="Settings/SettingsManager" method="_onWindowModeDropdownItemSelected"]
+[connection signal="pressed" from="QuickTutorial/PlayButton" to="MainMenu/ButtonManager" method="_on_play_button_pressed"]

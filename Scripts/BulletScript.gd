@@ -6,6 +6,8 @@ var bulletDamage = 1
 
 var WallLayer
 
+var tracerLine
+
 var penetration = 1
 var penetrationDebounce = false
 
@@ -14,10 +16,13 @@ func _ready() -> void:
 	var sceneNode = rootNode.get_child(0)
 	var Map = sceneNode.get_node("Map")
 	WallLayer = Map.get_node("WallLayer")
+	tracerLine = get_node("Line2D")
 
 func _process(delta: float) -> void:
 	var move_vector = Vector2(bulletSpeed, 0).rotated(rotation)
 	global_position += move_vector * delta * 2
+	
+	tracerLine.add_point(global_position)
 	
 	lifeTime -= delta
 	
@@ -45,6 +50,6 @@ func _process(delta: float) -> void:
 		if WallLayer.get_cell_atlas_coords(PositionCheck) == Vector2i(-1, -1):
 			penetrationDebounce = false
 			
-		if body.has_meta("Enemy"):
+		if body.has_meta("Enemy") and not body.get_meta("Killed"):
 			body.Kill(move_vector.normalized())
 			queue_free()

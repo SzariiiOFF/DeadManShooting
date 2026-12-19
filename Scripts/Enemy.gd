@@ -36,10 +36,11 @@ func _ready() -> void:
 	
 	DetectionArea = get_node("DetectionArea")
 	Raycast = get_node("Vision")
-	#LastSeenPosition = global_position
 	EnemySprite = get_node("Sprite2D")
 	
 func _process(delta: float) -> void:
+	if killed: return
+	
 	Raycast.target_position = Player.global_position - global_position
 	
 	if LastSeenPosition:
@@ -53,11 +54,21 @@ func _process(delta: float) -> void:
 				LastSeenPosition = Player.global_position
 				
 	if SawPlayer:
+		EnemySprite.look_at(navigationAgent.get_next_path_position())
 		DetectionArea.get_node("CollisionShape2D").shape.radius = 1000
 		
 func Kill(bulletDirection: Vector2) -> void:
 	if killed: return
 	killed = true
+	set_meta("Killed", true)
+
+	EnemySprite.texture = corpse
+	EnemySprite.z_index = -1
+	DetectionArea.queue_free()
+	Raycast.queue_free()
+	navigationAgent.queue_free()
+	get_node("CollisionShape2D").queue_free()
+	
 	var blood = Sprite2D.new()
 	blood.texture = bloodDecal2
 		
@@ -103,12 +114,14 @@ func Kill(bulletDirection: Vector2) -> void:
 		else:
 			break
 	
-	queue_free()
+	set_script(null)
 
 var tes = 3
 		
 func _physics_process(delta: float) -> void:
 	#if tes > 0: tes -= delta; return
+	
+	if killed: return
 	
 	velocity = Vector2.ZERO
 	var direction = to_local(navigationAgent.get_next_path_position()).normalized()

@@ -24,6 +24,7 @@ var currentBloodDelay = 0
 
 var PlayerUI
 var DialogueBox
+var PlayerSprite
 
 var eKeyDebounce = false
 
@@ -46,6 +47,7 @@ func _ready() -> void:
 	PlayerUI = get_node("PlayerUI")
 	DialogueBox = PlayerUI.get_node("Dialogue")
 	Random = RandomNumberGenerator.new()
+	PlayerSprite = get_node("Sprite2D")
 	
 	get_node("Weapon").ChangeWeapon("Weapon4")
 	
@@ -88,6 +90,10 @@ func _process(delta: float) -> void:
 	if currentDashCooldown > 0:
 		currentDashCooldown -= delta
 	## Dashing ##
+	
+	## Look At Mouse Sprite ##
+	PlayerSprite.look_at(get_global_mouse_position())
+	## Look At Mouse Sprite ##
 	
 	## Tutorial ##
 	if wsadCooldown > -100:

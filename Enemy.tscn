@@ -16,6 +16,7 @@ motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_s7bn3")
 metadata/Enemy = true
+metadata/Killed = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1901719724]
 texture_filter = 1
