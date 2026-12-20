@@ -9,6 +9,7 @@ size = Vector2(125, 125)
 [node name="Dummy" type="StaticBody2D" unique_id=414161132]
 script = ExtResource("1_eo5lk")
 metadata/Enemy = false
+metadata/Killed = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1115779880]
 texture = ExtResource("1_0o31p")

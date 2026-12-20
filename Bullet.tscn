@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cbasdkevh5kle" path="res://Scripts/BulletScript.gd" id="1_4s4u5"]
 [ext_resource type="Texture2D" uid="uid://bpue4mgy2xebq" path="res://Sprites/Trash/Bullet01.png" id="2_4s4u5"]
-[ext_resource type="Script" uid="uid://d0f2rx647nk1m" path="res://Scripts/Tracer.gd" id="3_7281b"]
-
 
 [sub_resource type="Curve" id="Curve_bwa3h"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -23,7 +21,6 @@ top_level = true
 width = 4.0
 width_curve = SubResource("Curve_bwa3h")
 gradient = SubResource("Gradient_xd2ds")
-script = ExtResource("3_7281b")
 
 [node name="Outline" type="Sprite2D" parent="." unique_id=63127500]
 modulate = Color(0.5882353, 0.5882353, 0.5882353, 1)

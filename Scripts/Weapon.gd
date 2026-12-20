@@ -52,6 +52,9 @@ var attackArea
 var reloadSfx
 var shootingSfx
 
+var canShoot = true
+var canAttack = true
+
 func _ready() -> void:
 	Player = get_parent()
 	WeaponInfo = Player.get_node("PlayerUI/WeaponInfo")
@@ -77,7 +80,7 @@ func _ready() -> void:
 	shootingSfx = get_node("AudioStreamPlayer2D2")
 
 func _process(delta: float) -> void:
-	if visible == false: return
+	if !visible: return
 	
 	var mouse_pos = get_global_mouse_position()
 	
@@ -119,13 +122,12 @@ func WeaponWallDetection() -> void:
 		if weaponSprite.position.x < weaponPos.x and !MuzzleCollision.get_overlapping_bodies().size() > 0:
 				weaponSprite.position.x += 7.5
 				
-	
-func ChangeWeapon(weaponName: String) -> void:
+func ChangeWeapon(newWeaponName: String) -> void:
 	visible = true
 	muzzlePos = Vector2.ZERO
 	casingEjectPos = Vector2.ZERO
 	
-	if weaponName == "Weapon1":
+	if newWeaponName == "Weapon1":
 		weaponSprite.texture = load("res://Sprites/Weapon1.png")
 		weaponSprite.flip_h = false
 		weaponSprite.scale = Vector2(5, 5)
@@ -137,7 +139,7 @@ func ChangeWeapon(weaponName: String) -> void:
 		maxMags = 3
 		weaponPenetration = 1
 		## Weapon Stats ##
-	elif weaponName == "Weapon2":
+	elif newWeaponName == "Weapon2":
 		weaponSprite.texture = load("res://Sprites/Weapon2.png")
 		weaponSprite.flip_h = false
 		muzzlePos = Vector2(32, -3.5)
@@ -149,7 +151,7 @@ func ChangeWeapon(weaponName: String) -> void:
 		maxMags = 3
 		weaponPenetration = 1
 		## Weapon Stats ##
-	elif weaponName == "Weapon3":
+	elif newWeaponName == "Weapon3":
 		weaponSprite.texture = load("res://Sprites/Weapon3_01.png")
 		weaponSprite.flip_h = false
 		muzzlePos = Vector2(32, -3.5)
@@ -161,7 +163,7 @@ func ChangeWeapon(weaponName: String) -> void:
 		maxMags = 3
 		weaponPenetration = 1
 		## Weapon Stats ##
-	elif weaponName == "Weapon4":
+	elif newWeaponName == "Weapon4":
 		weaponSprite.texture = load("res://Sprites/Weapon4.png")
 		weaponSprite.flip_h = true
 		muzzlePos = Vector2(15.0, -9)
@@ -173,10 +175,12 @@ func ChangeWeapon(weaponName: String) -> void:
 		maxMags = 3
 		weaponPenetration = 0
 		## Weapon Stats ##
-	elif weaponName == "None":
+	elif newWeaponName == "None":
 		visible = false
 		
-	weaponName = weaponName
+	weaponName = newWeaponName
+	mags = maxMags
+	ammo = maxAmmo
 		
 	flippedMuzzlePos = Vector2(muzzlePos.x, muzzlePos.y * -1)
 	flippedCasingEjectPos = Vector2(casingEjectPos.x, casingEjectPos.y * -1)
@@ -221,28 +225,32 @@ var magAsset = preload("res://WeaponMag.tscn")
 
 func KeyFunctions() -> void:
 	if Input.is_key_pressed(KEY_R) and !reloadHold and reloadLeft <= 0:
-		if mags > 0:
-			reloadHold = true
-			reloadLeft = reloadSpeed
-			mags -= 1
-			reloadSfx.play()
-			
-			var emptyMag = magAsset.instantiate()
-			emptyMag.global_position = weaponSprite.get_node("CasingEject").global_position
-			emptyMag.rotation = rotation
-			if weaponSprite.flip_v == true:
-				emptyMag.flipped = true
-			else:
-				emptyMag.flipped = false
-			
-			sceneNode.add_child(emptyMag)
-			## Add mags dropping ##
-		else:
-			Player.get_node("PlayerUI").DisplayInfo("NO MAGS")
+		Reload()
 		
 	if !Input.is_key_pressed(KEY_R):
 		reloadHold = false
+
+func Reload() -> void:
+	if !canShoot: return
 	
+	if mags > 0:
+		reloadHold = true
+		reloadLeft = reloadSpeed
+		mags -= 1
+		reloadSfx.play()
+			
+		var emptyMag = magAsset.instantiate()
+		emptyMag.global_position = weaponSprite.get_node("CasingEject").global_position
+		emptyMag.rotation = rotation
+		if weaponSprite.flip_v == true:
+			emptyMag.flipped = true
+		else:
+			emptyMag.flipped = false
+			
+		sceneNode.add_child(emptyMag)
+		## Add mags dropping ##
+	else:
+		Player.get_node("PlayerUI").DisplayInfo("NO MAGS")
 
 func UpdateUI() -> void:
 	var Ammo = WeaponInfo.get_node("Ammo")
@@ -262,6 +270,8 @@ func UpdateUI() -> void:
 		Name.text = "Weapon"
 		
 func Attack() -> void:
+	if !canAttack: return
+	
 	weaponSprite.rotation -= 90
 	await get_tree().create_timer(0.25).timeout
 	weaponSprite.rotation += 90
@@ -272,6 +282,7 @@ func Attack() -> void:
 var bulletCasingAsset = preload("res://BulletCasing.tscn")
 
 func Shoot() -> void:
+	if !canShoot: return
 	if ammo > 0:
 		ammo -= 1
 		shootingSfx.play()

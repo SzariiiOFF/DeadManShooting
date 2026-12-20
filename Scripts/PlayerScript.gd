@@ -28,18 +28,12 @@ var PlayerSprite
 
 var eKeyDebounce = false
 
-### Tutorial ###
 var bleeding = true
-var dashing = true
+var canDash = true
 var canPickupWeapon = true
+var canBreakDoors = true
 
-var wPressed = false
-var sPressed = false
-var aPressed = false
-var dPressed = false
-
-var wsadCooldown = 0
-### Tutorial ###
+var DoorsBroken = 0
 
 func _ready() -> void:
 	var rootNode = get_tree().root
@@ -50,23 +44,7 @@ func _ready() -> void:
 	PlayerSprite = get_node("Sprite2D")
 	
 	get_node("Weapon").ChangeWeapon("Weapon4")
-	
-	if sceneNode.name == "Tutorial":
-		bleeding = false
-		dashing = false
-		get_node("Weapon").ChangeWeapon("None")
-		PlayerUI.get_node("BloodMeter").visible = false
-		PlayerUI.get_node("WeaponInfo").visible = false
-		wsadCooldown = 5
-		canPickupWeapon = false
-	else:
-		wsadCooldown = -100
 		
-
-var wsadDebounce = false
-var equipedWeapon = false
-var weaponEquipTry = 0
-var weaponEquipCooldown = -100
 
 func _process(delta: float) -> void:
 	## Bleeding ##
@@ -78,7 +56,7 @@ func _process(delta: float) -> void:
 	## Bleeding ##
 
 	## Dashing ##
-	if Input.is_key_pressed(KEY_SHIFT) and !ShiftPressed and dashing:
+	if Input.is_key_pressed(KEY_SHIFT) and !ShiftPressed and canDash:
 		if (currentDashCooldown <= 0):
 			ShiftPressed = true
 			Dash()
@@ -94,53 +72,6 @@ func _process(delta: float) -> void:
 	## Look At Mouse Sprite ##
 	PlayerSprite.look_at(get_global_mouse_position())
 	## Look At Mouse Sprite ##
-	
-	## Tutorial ##
-	if wsadCooldown > -100:
-		if wsadCooldown < 0:
-			if wPressed == false or sPressed == false or aPressed == false or dPressed == false:
-				wsadCooldown = 15
-				DialogueBox.DisplayText("You know you can use WSAD to move...")
-			else:
-				return
-		elif wPressed == true and sPressed == true and aPressed == true and dPressed == true and !wsadDebounce:
-			wsadDebounce = true
-			wsadCooldown = -100
-			weaponEquipCooldown = 0
-			canPickupWeapon = true
-			dashing = true
-		else:
-			if wsadCooldown > -100:
-				wsadCooldown -= delta
-			
-	if !equipedWeapon and weaponEquipCooldown < 0 and weaponEquipCooldown > -100:
-		if weaponEquipTry == 0:
-			weaponEquipCooldown = 10
-			DialogueBox.DisplayText("Go equip the weapon in the top right corner of the room.")
-		elif weaponEquipTry == 1:
-			weaponEquipCooldown = 10
-			DialogueBox.DisplayText("There is a gun in the top right corner you can equip.")
-		elif weaponEquipTry == 2:
-			weaponEquipCooldown = 10
-			DialogueBox.DisplayText("Don't be shy you can grab it.")
-		elif weaponEquipTry == 3:
-			weaponEquipCooldown = 10
-			DialogueBox.DisplayText("You gonna play the game?")
-		else:
-			weaponEquipCooldown = 15
-			DialogueBox.DisplayText("There is a weapon in the corner.")
-			
-		weaponEquipTry += 1
-	else:
-		if weaponEquipCooldown > -100:
-			weaponEquipCooldown -= delta
-			
-	if equipedWeapon and !canDashDebounce:
-		canDashDebounce = true
-		DialogueBox.DisplayText("Now before we start shooting you can dash using Shift. And if you dash into a door you can break it.")
-	## Tutorial ##
-
-var canDashDebounce = false
 
 ### Bleeding ###
 func PlayerBleed() -> void:
@@ -168,8 +99,6 @@ func WeaponPickup(weaponPickup: Node2D) -> void:
 		eKeyDebounce = true
 		get_node("Weapon").ChangeWeapon(weaponPickup.weaponName)
 		weaponPickup.DestroyWeapon()
-		equipedWeapon = true
-		weaponEquipCooldown = -100
 	
 	if !Input.is_key_pressed(KEY_E):
 		eKeyDebounce = false
@@ -178,17 +107,13 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector2()
 	
 	if Input.is_key_pressed(KEY_W):
-		wPressed = true
 		velocity.y -= 1
 	if Input.is_key_pressed(KEY_S):
-		sPressed = true
 		velocity.y += 1
 		
 	if Input.is_key_pressed(KEY_A):
-		aPressed = true
 		velocity.x -= 1
 	if Input.is_key_pressed(KEY_D):
-		dPressed = true
 		velocity.x += 1
 		
 	velocity *= delta + SPEED

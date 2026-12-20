@@ -11,9 +11,8 @@ func _ready() -> void:
 func _onPlayPressed() -> void:
 	var settings = config.load("user://tutorial.cfg")
 	
-	sceneNode.get_node("QuickTutorial").visible = true
+	#sceneNode.get_node("QuickTutorial").visible = true
 	
-	return ## Added return so it doesn't proceed to loading scene
 	
 	if settings != OK:
 		get_tree().change_scene_to_file("res://Scenes/Tutorial.tscn")

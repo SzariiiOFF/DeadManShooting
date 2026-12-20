@@ -1,20 +1,35 @@
 extends ColorRect
 
 var TextBox
+var SpaceDebounce = false
 
-var delay = 0
+var MessageQueue = []
 
 func _ready() -> void:
 	TextBox = get_node("Background/Label")
 	visible = false
 	
 func _process(delta: float) -> void:
-	if delay < 0:
-		visible = false
-	else:
-		delay -= delta
+	if MessageQueue.size() > 0:
+		TextBox.text = MessageQueue[0]
+		DisplayText()
 
-func DisplayText(message: String) -> void:
+	if visible == true:
+		if Input.is_key_pressed(KEY_SPACE) and !SpaceDebounce:
+			SpaceDebounce = true
+			HideText()
+			
+	if Input.is_key_pressed(KEY_SPACE):
+		SpaceDebounce = true
+	else:
+		SpaceDebounce = false
+
+func DisplayText() -> void:
 	visible = true
-	TextBox.text = message
-	delay = 5
+
+func QueueMessage(message: String) -> void:
+	MessageQueue.append(message)
+	
+func HideText() -> void:
+	visible = false
+	MessageQueue.pop_front()

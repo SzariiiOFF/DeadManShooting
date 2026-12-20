@@ -102,7 +102,6 @@ func Kill(bulletDirection: Vector2) -> void:
 		areaCollider.shape.radius = 15
 		
 		collisionCheck.global_position = BloodDecalNode.to_global(Vector2(position.x + newBulletDirection.x, position.y + newBulletDirection.y))
-		collisionCheck.set_script(load("res://Scripts/Test.gd"))
 		
 		BloodDecalNode.add_child(collisionCheck)
 		collisionCheck.add_child(areaCollider)

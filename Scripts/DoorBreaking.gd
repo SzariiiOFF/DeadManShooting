@@ -17,8 +17,9 @@ func _ready() -> void:
 	var Map = sceneNode.get_node("Map")
 	WallLayer = Map.get_node("WallLayer")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if !Player.canBreakDoors: return
+	
 	var positiveLastDirection = Player.lastDirection
 	if Player.lastDirection.x < 0:
 		positiveLastDirection.x = Player.lastDirection.x * -1
@@ -43,6 +44,8 @@ func _process(delta: float) -> void:
 				if WallLayer.get_cell_atlas_coords(PositionCheck) == Vector2i(0, 1):
 					if Player.currentDashTime > 0:
 						WallLayer.set_cell(PositionCheck, 0, Vector2i(1, 1))
+						Player.DoorsBroken += 1
 				if WallLayer.get_cell_atlas_coords(PositionCheck) == Vector2i(3, 1):
 					if Player.currentDashTime > 0:
 						WallLayer.set_cell(PositionCheck, 0, Vector2i(3, 2))
+						Player.DoorsBroken += 1
